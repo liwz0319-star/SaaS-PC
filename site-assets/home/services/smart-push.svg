@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="smart-push-bg" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D9BFF" />
+      <stop offset="1" stop-color="#1069E0" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#smart-push-bg)" />
+  <g fill="#fff">
+    <path fill-rule="evenodd" d="M12 24h29a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V29a5 5 0 0 1 5-5Zm8-8h13a5 5 0 0 1 5 5v3h-5v-2a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v2h-5v-3a5 5 0 0 1 5-5Z" />
+    <path d="M33 28h8v-6l14 13-14 13v-6h-8V28Z" />
+  </g>
+  <rect x="7" y="34" width="29" height="4" fill="url(#smart-push-bg)" />
+</svg>

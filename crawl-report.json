@@ -1,0 +1,52 @@
+{
+  "crawledAt": "2026-08-31T07:37:17.419Z",
+  "root": "https://qingyunedu.com/",
+  "scope": "All public page URLs declared in sitemap.xml plus real same-origin homepage anchor pages. Frontend static assets referenced by those pages were mirrored. API endpoints, file download proxy URLs, third-party sites, authentication actions, and parameterized document viewer URLs were not treated as frontend pages.",
+  "sourceCounts": {
+    "sitemapStatus": 200,
+    "sitemapPages": 8008,
+    "homepageLinkedPages": 32,
+    "totalUniquePages": 8027
+  },
+  "pages": {
+    "records": 8027,
+    "filesOnDisk": 8027,
+    "ok": 8027,
+    "failed": 0,
+    "statusCounts": {
+      "200": 8027
+    },
+    "bytes": 2072065318,
+    "retriedOk": 4
+  },
+  "assets": {
+    "records": 67,
+    "filesOnDisk": 67,
+    "ok": 67,
+    "failed": 0,
+    "bytes": 1735481,
+    "contentTypeCounts": {
+      "image/png": 12,
+      "image/jpeg": 4,
+      "application/javascript": 42,
+      "image/svg+xml": 7,
+      "image/x-icon": 1,
+      "text/css": 1
+    }
+  },
+  "externalResources": {
+    "count": 167,
+    "path": "external-resources.txt"
+  },
+  "files": {
+    "pagesHtmlDir": "pages-html/",
+    "siteAssetsDir": "site-assets/",
+    "pageUrlList": "page-url-list.txt",
+    "pagesIndex": "pages-index.csv",
+    "pageRecords": "page-records.final.jsonl",
+    "assetRecords": "asset-records.jsonl",
+    "sitemap": "sitemap.xml"
+  },
+  "finalFailedPages": [],
+  "failedAssets": []
+}
