@@ -1,0 +1,800 @@
+/* ==========================================================================
+   青云求职 · 用户个人简历 (Official Structured Resume Editor & Print Preview)
+   Matches Reference Images 1–5 with Lake Teal Design System
+   ========================================================================== */
+
+.qy-resume-body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f4f9f8;
+  color: #191c1e;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-res-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* 1. Top Yellow Notice Banner */
+.qy-res-notice {
+  background: #fffbeb;
+  border: 1px solid #f7d98b;
+  border-radius: 14px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.qy-res-notice__icon {
+  width: 20px;
+  height: 20px;
+  color: #d97706;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.qy-res-notice__title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #92400e;
+  line-height: 1.5;
+}
+
+.qy-res-notice__desc {
+  margin-top: 3px;
+  font-size: 13px;
+  color: #a16207;
+  line-height: 1.6;
+}
+
+.qy-res-notice__desc strong {
+  color: #78350f;
+}
+
+/* 2. Header Action Card */
+.qy-res-header-card {
+  background: #ffffff;
+  border: 1px solid #e4ece9;
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.qy-res-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.qy-res-doc-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e6faf6;
+  color: #0ea599;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.qy-res-header-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: #191c1e;
+  line-height: 1.3;
+}
+
+.qy-res-header-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #6c7a77;
+}
+
+.qy-res-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qy-res-btn-demo {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #e2ebe8;
+  background: #f8fbfa;
+  color: #3c4947;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.qy-res-btn-demo:hover {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.qy-res-btn-draft {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #a7e8dc;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.qy-res-btn-draft:hover {
+  background: #dcfaf4;
+}
+
+.qy-res-mode-divider {
+  width: 1px;
+  height: 20px;
+  background: #e2ebe8;
+  margin: 0 2px;
+}
+
+.qy-res-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 11px;
+  background: #eef4f2;
+  border: 1px solid #e2ebe8;
+}
+
+.qy-res-seg-btn {
+  height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #526360;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.qy-res-seg-btn.is-active {
+  background: #ffffff;
+  color: #0f766e;
+  box-shadow: 0 1px 3px rgba(15, 58, 54, 0.08);
+}
+
+/* 3. Green Submission Status Strip */
+.qy-res-status-bar {
+  background: #eefcf8;
+  border: 1px solid #a7eadc;
+  border-radius: 14px;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.qy-res-status-bar--draft {
+  background: #f8fbfa;
+  border-color: #d5e6e2;
+}
+
+.qy-res-status-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.qy-res-status-time {
+  font-weight: 400;
+  font-size: 12.5px;
+  color: #3a7d74;
+}
+
+.qy-res-status-badge {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: #d7f7ef;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 4. Form Section Cards */
+.qy-res-section {
+  background: #ffffff;
+  border: 1px solid #e4ece9;
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+
+.qy-res-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #edf3f1;
+}
+
+.qy-res-sec-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #191c1e;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.qy-res-sec-icon {
+  color: #0ea599;
+  display: inline-flex;
+  align-items: center;
+}
+
+.qy-res-sec-hint {
+  font-size: 12.5px;
+  color: #8b9a97;
+}
+
+.qy-res-sec-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0ea599;
+  background: #edf9f6;
+  border: 1px solid #bfece2;
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+.qy-res-add-btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid #99e2d8;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.qy-res-add-btn:hover {
+  background: #d9f8f1;
+}
+
+/* Grids & Form Controls */
+.qy-res-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.qy-res-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.qy-res-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.qy-res-field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #273230;
+}
+
+.qy-res-input,
+.qy-res-select,
+.qy-res-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dbe6e3;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #191c1e;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.qy-res-input,
+.qy-res-select {
+  height: 42px;
+  padding: 0 12px;
+}
+
+.qy-res-textarea {
+  padding: 12px 14px;
+  line-height: 1.65;
+  resize: vertical;
+  min-height: 92px;
+}
+
+.qy-res-input:focus,
+.qy-res-select:focus,
+.qy-res-textarea:focus {
+  border-color: #0ea599;
+  box-shadow: 0 0 0 3px rgba(14, 165, 153, 0.1);
+}
+
+.qy-res-radio-box {
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid #dbe6e3;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #ffffff;
+}
+
+.qy-res-radio-box label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #191c1e;
+  cursor: pointer;
+}
+
+.qy-res-radio-box input[type="radio"] {
+  accent-color: #0ea599;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.qy-res-inline-3 {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr 0.9fr;
+  gap: 8px;
+}
+
+.qy-res-inline-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Preferred Cities Multi-Select (Image 2) */
+.qy-res-city-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #edf3f1;
+}
+
+.qy-res-city-selected {
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1px solid #dbe6e3;
+  border-radius: 11px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qy-res-city-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.qy-res-city-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #eefcf8;
+  border: 1px solid #99e2d8;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.qy-res-city-chip button {
+  border: 0;
+  background: transparent;
+  color: #0f766e;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.qy-res-city-clear {
+  border: 0;
+  background: transparent;
+  color: #8b9a97;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.qy-res-city-clear:hover {
+  color: #dc2626;
+}
+
+.qy-res-hot-cities {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #8b9a97;
+}
+
+.qy-res-hot-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid #e2ebe8;
+  background: #ffffff;
+  color: #3c4947;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.qy-res-hot-btn:hover {
+  border-color: #0ea599;
+  color: #0ea599;
+}
+
+.qy-res-hot-btn.is-selected {
+  border-color: #0ea599;
+  background: #eefcf8;
+  color: #0f766e;
+  font-weight: 700;
+}
+
+/* Teacher Cert Conditional Block (Image 2) */
+.qy-res-cert-toggles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.qy-res-cert-opt {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #dbe6e3;
+  background: #ffffff;
+  color: #3c4947;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.qy-res-cert-opt.is-active {
+  border-color: #0ea599;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.qy-res-cert-detail {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid #b5ece0;
+  background: #f4fcfb;
+}
+
+.qy-res-cert-detail .qy-res-input {
+  border-color: #79d7c7;
+  margin-top: 8px;
+}
+
+.qy-res-cert-helper {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: #0f766e;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Repeatable Experience Sub-Cards (Education / Campus / Internship) */
+.qy-res-repeat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qy-res-repeat-card {
+  border: 1px solid #e6eeec;
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: #fbfefd;
+}
+
+.qy-res-repeat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.qy-res-repeat-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #e6faf6;
+  color: #0f766e;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.qy-res-del-row {
+  border: 0;
+  background: transparent;
+  color: #e11d48;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.qy-res-del-row:hover {
+  text-decoration: underline;
+}
+
+.qy-res-ym-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qy-res-ym-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qy-res-ym-row .qy-res-select {
+  height: 36px;
+  font-size: 13px;
+  padding: 0 8px;
+}
+
+.qy-res-present-btn {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #dbe6e3;
+  background: #ffffff;
+  color: #526360;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.qy-res-present-btn.is-active {
+  border-color: #0ea599;
+  background: #e6faf6;
+  color: #0f766e;
+}
+
+.qy-res-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.qy-res-char-count {
+  font-size: 12px;
+  color: #8b9a97;
+}
+
+/* Bottom Footer Action Bar (Image 5) */
+.qy-res-footer-bar {
+  background: #ffffff;
+  border: 1px solid #e4ece9;
+  border-radius: 16px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.qy-res-footer-note {
+  font-size: 13px;
+  color: #526360;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.qy-res-footer-btns {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qy-res-submit-btn {
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 11px;
+  border: 0;
+  background: #0d9488;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.qy-res-submit-btn:hover {
+  background: #0f766e;
+  transform: translateY(-1px);
+}
+
+/* Official A4 Grid Table Preview Mode (原版表格预览) */
+.qy-res-paper {
+  background: #ffffff;
+  border: 1px solid #d5e2df;
+  border-radius: 14px;
+  padding: 36px 40px;
+}
+
+.qy-res-paper-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #111827;
+  margin: 0 0 8px;
+}
+
+.qy-res-paper-sub {
+  text-align: center;
+  font-size: 12.5px;
+  color: #6c7a77;
+  margin: 0 0 22px;
+}
+
+.qy-res-doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  color: #111827;
+}
+
+.qy-res-doc-table th,
+.qy-res-doc-table td {
+  border: 1px solid #334155;
+  padding: 10px 12px;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.qy-res-doc-table th {
+  background: #f4f8f7;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  width: 118px;
+}
+
+.qy-res-doc-sec {
+  background: #e6f4f1 !important;
+  color: #0f4c45;
+  font-weight: 800 !important;
+  text-align: left !important;
+  font-size: 14px;
+}
+
+/* Print Styles */
+@media print {
+  .qy-no-print {
+    display: none !important;
+  }
+
+  .qy-resume-body {
+    background: #ffffff !important;
+  }
+
+  .qy-res-main {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .qy-res-paper {
+    border: 0;
+    padding: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .qy-res-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .qy-res-main {
+    padding: 16px 14px 48px;
+  }
+
+  .qy-res-grid-3,
+  .qy-res-grid-2,
+  .qy-res-inline-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .qy-res-section {
+    padding: 18px 16px;
+  }
+
+  .qy-res-paper {
+    padding: 20px 14px;
+  }
+}

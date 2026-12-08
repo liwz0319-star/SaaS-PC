@@ -1,0 +1,14 @@
+{
+  "name": "qingyunedu",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "echo 'Build complete'",
+    "lint": "node --check server.js && node --check user-workspace-store.js && node --check news-store.js && node --check public/qy-boot.js && node --check public/qy-theme-runtime.js && node --check public/qy-motion.js && node --check public/qy-bank-questions.js && node --check public/qy-exam-center.js && node --check public/qy-bank-exam.js && node --check public/qy-course-workspace.js && node --check public/qy-user-workspace.js && node --check public/qy-course-showcase.js && node --check public/qy-assessment-icons.js && node --check public/qy-news-hub.js && node --check public/qy-support-widget.js && node --check public/qy-favorites-center.js && node --check public/qy-news-detail.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

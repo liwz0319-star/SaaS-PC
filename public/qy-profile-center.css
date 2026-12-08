@@ -1,0 +1,955 @@
+/* ==========================================================================
+   青云求职 · 个人中心 (Personal Center — Lake Teal Workspace)
+   Combines Image 1 Left Menu & Image 2 Services Hub seamlessly
+   ========================================================================== */
+
+.qy-profile-body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f4f9f8;
+  color: #191c1e;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 3-Zone Top Bar Contract */
+.qy-pc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e4ece9;
+}
+
+.qy-pc-topbar__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  height: 64px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.qy-pc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #191c1e;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.qy-pc-brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.qy-pc-topnav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.qy-pc-topnav a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #526360;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.qy-pc-topnav a:hover,
+.qy-pc-topnav a[aria-current="page"] {
+  color: #0ea599;
+  border-bottom-color: #0ea599;
+}
+
+.qy-pc-topbar__cta {
+  flex-shrink: 0;
+}
+
+.qy-pc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #0ea599;
+  background: #0ea599;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.qy-pc-btn-primary:hover {
+  background: #0d9488;
+  border-color: #0d9488;
+}
+
+.qy-pc-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #d5e6e2;
+  background: #ffffff;
+  color: #3c4947;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.qy-pc-btn-ghost:hover {
+  border-color: #0ea599;
+  color: #0ea599;
+  background: #f0fdfa;
+}
+
+/* Main 2-Column Workspace Layout */
+.qy-pc-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+}
+
+.qy-pc-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Left Sidebar — Image 1 Navigation + Compact User Identity */
+.qy-pc-sidebar {
+  position: sticky;
+  top: 24px;
+  background: #ffffff;
+  border: 1px solid #e4ece9;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.qy-pc-user-card {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid #edf3f1;
+  background: linear-gradient(180deg, #f5fcfb 0%, #ffffff 100%);
+}
+
+.qy-pc-user-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qy-pc-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #14b8a6, #0ea599);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.qy-pc-user-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #191c1e;
+  line-height: 1.3;
+}
+
+.qy-pc-user-meta {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.qy-pc-user-sub {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #6c7a77;
+  line-height: 1.5;
+}
+
+/* Left Menu List (Image 1) */
+.qy-pc-side-nav {
+  padding: 10px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.qy-pc-nav-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 12px 14px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #273230;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.qy-pc-nav-item:hover {
+  background: #f4f9f8;
+  color: #0ea599;
+}
+
+.qy-pc-nav-item[aria-current="page"] {
+  background: #e6faf6;
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.qy-pc-nav-item__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.qy-pc-nav-item__icon {
+  width: 18px;
+  height: 18px;
+  color: #6c7a77;
+  flex-shrink: 0;
+}
+
+.qy-pc-nav-item[aria-current="page"] .qy-pc-nav-item__icon,
+.qy-pc-nav-item:hover .qy-pc-nav-item__icon {
+  color: #0ea599;
+}
+
+.qy-pc-nav-item__meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6c7a77;
+}
+
+.qy-pc-nav-item__meta--unread {
+  color: #e11d48;
+}
+
+.qy-pc-nav-divider {
+  height: 1px;
+  background: #edf3f1;
+  margin: 6px 12px;
+}
+
+/* Right Main Content Column */
+.qy-pc-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Image 2 Overview Hub — Top Dark Banner + 4-Col Quick Grid + Menu Lists
+   ========================================================================== */
+.qy-pc-promo-banner {
+  background: linear-gradient(125deg, #131c1b 0%, #1d2f2d 55%, #163330 100%);
+  border-radius: 18px;
+  padding: 20px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  color: #ffffff;
+}
+
+.qy-pc-promo-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.qy-pc-promo-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.qy-pc-promo-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.qy-pc-promo-desc {
+  font-size: 14px;
+  color: rgba(235, 248, 245, 0.86);
+}
+
+.qy-pc-promo-btn {
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  border: 0;
+  background: #2dd4bf;
+  color: #0b2623;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.qy-pc-promo-btn:hover {
+  background: #5eead4;
+  transform: translateY(-1px);
+}
+
+/* 4-Column Quick Assets Card (我的金币 / 我的钱包 / 我的订单 / 我的课程) */
+.qy-pc-quick-card {
+  background: #ffffff;
+  border: 1px solid #e4ece9;
+  border-radius: 18px;
+  padding: 22px 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.qy-pc-quick-item {
+  border: 0;
+  background: transparent;
+  padding: 12px 8px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.qy-pc-quick-item:hover {
+  background: #f4f9f8;
+  transform: translateY(-1px);
+}
+
+.qy-pc-quick-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qy-pc-quick-icon--amber {
+  background: #fff7e6;
+  color: #f59e0b;
+}
+
+.qy-pc-quick-icon--teal {
+  background: #edf9f6;
+  color: #0d9488;
+}
+
+.qy-pc-quick-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #191c1e;
+}
+
+.qy-pc-quick-val {
+  font-size: 12.5px;
+  color: #6c7a77;
+  font-weight: 500;
+}
+
+/* Clean Menu List Cards (Image 2 Middle 6 Rows + Bottom 2 Rows) */
+.qy-pc-list-card {
+  background: #ffffff;
+  border: 1px solid #e4ece9;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.qy-pc-list-row {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #edf3f1;
+  background: #ffffff;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+.qy-pc-list-row:last-child {
+  border-bottom: 0;
+}
+
+.qy-pc-list-row:hover {
+  background: #f9fdfc;
+}
+
+.qy-pc-list-row__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.qy-pc-row-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.qy-pc-row-icon--teal {
+  background: #edf9f6;
+  color: #0d9488;
+}
+
+.qy-pc-row-icon--amber {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.qy-pc-row-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #191c1e;
+}
+
+.qy-pc-list-row__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.qy-pc-row-hint {
+  font-size: 13px;
+  color: #7c8c89;
+  font-weight: 500;
+}
+
+.qy-pc-row-tag {
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.qy-pc-row-tag--teal {
+  background: #e9faf6;
+  border: 1px solid #bfece2;
+  color: #0f766e;
+}
+
+.qy-pc-row-tag--amber {
+  background: #fff4e5;
+  color: #ea580c;
+}
+
+.qy-pc-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #ef4444;
+  display: inline-block;
+}
+
+.qy-pc-chevron {
+  color: #a1b0ad;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Sub-View Panels (我的消息 / 账户设置 / 投递记录 / 做题记录 / 卡密兑换 / 开通记录)
+   ========================================================================== */
+.qy-pc-panel {
+  background: #ffffff;
+  border: 1px solid #e4ece9;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.qy-pc-panel__head {
+  padding: 20px 24px;
+  border-bottom: 1px solid #edf3f1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.qy-pc-panel__title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #191c1e;
+}
+
+.qy-pc-panel__sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #6c7a77;
+}
+
+.qy-pc-panel__body {
+  padding: 22px 24px;
+}
+
+/* Message Rows */
+.qy-pc-msg-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.qy-pc-msg-row {
+  padding: 18px 24px;
+  border-bottom: 1px solid #edf3f1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  transition: background-color 150ms ease;
+}
+
+.qy-pc-msg-row:last-child {
+  border-bottom: 0;
+}
+
+.qy-pc-msg-row.is-unread {
+  background: #f6fcfb;
+}
+
+.qy-pc-msg-meta {
+  font-size: 12px;
+  color: #6c7a77;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qy-pc-msg-type {
+  color: #0ea599;
+  font-weight: 700;
+}
+
+.qy-pc-msg-unread-txt {
+  color: #e11d48;
+  font-weight: 700;
+}
+
+.qy-pc-msg-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #191c1e;
+}
+
+.qy-pc-msg-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: #526360;
+  line-height: 1.6;
+}
+
+.qy-pc-msg-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Account Settings Form */
+.qy-pc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.qy-pc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qy-pc-field--full {
+  grid-column: 1 / -1;
+}
+
+.qy-pc-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3c4947;
+}
+
+.qy-pc-field input,
+.qy-pc-field select,
+.qy-pc-field textarea {
+  border-radius: 10px;
+  border: 1px solid #d5e6e2;
+  background: #ffffff;
+  color: #191c1e;
+  font-size: 14px;
+  padding: 9px 12px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 150ms ease;
+}
+
+.qy-pc-field input:focus,
+.qy-pc-field select:focus,
+.qy-pc-field textarea:focus {
+  border-color: #0ea599;
+}
+
+.qy-pc-switches {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #edf3f1;
+}
+
+.qy-pc-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  color: #3c4947;
+}
+
+.qy-pc-switch-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #0ea599;
+  cursor: pointer;
+}
+
+/* Card-Key Redeem View */
+.qy-pc-redeem-box {
+  background: #f5fcfb;
+  border: 1px solid #d5eee8;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.qy-pc-redeem-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.qy-pc-redeem-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #cde5df;
+  background: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: #191c1e;
+  outline: none;
+}
+
+.qy-pc-redeem-input:focus {
+  border-color: #0ea599;
+}
+
+.qy-pc-sample-codes {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #6c7a77;
+}
+
+.qy-pc-sample-btn {
+  border: 1px dashed #9ddcd0;
+  background: #ffffff;
+  color: #0f766e;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qy-pc-sample-btn:hover {
+  background: #e6faf6;
+}
+
+/* Clean Data Table (开通记录 / 投递记录 / 订单 / 流水) */
+.qy-pc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.qy-pc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.qy-pc-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6c7a77;
+  background: #f8fbfa;
+  border-bottom: 1px solid #e6eeec;
+  white-space: nowrap;
+}
+
+.qy-pc-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #edf3f1;
+  color: #191c1e;
+  vertical-align: middle;
+}
+
+.qy-pc-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.qy-pc-status-ok {
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.qy-pc-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  color: #526360;
+}
+
+/* Cards inside Sub-Drawers (Notes / Coupons / Courses) */
+.qy-pc-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.qy-pc-subcard {
+  border: 1px solid #e4ece9;
+  border-radius: 14px;
+  padding: 16px 18px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.qy-pc-subcard h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #191c1e;
+  line-height: 1.4;
+}
+
+.qy-pc-subcard p {
+  margin: 0;
+  font-size: 13px;
+  color: #526360;
+  line-height: 1.6;
+}
+
+.qy-pc-coupon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid #f5dfc4;
+  background: linear-gradient(90deg, #fffaf3 0%, #ffffff 42%);
+  border-radius: 14px;
+}
+
+.qy-pc-coupon-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ea580c;
+  min-width: 72px;
+}
+
+/* Modal / Drawer Dialog */
+.qy-pc-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  background: rgba(15, 36, 34, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.qy-pc-modal {
+  width: 100%;
+  max-width: 660px;
+  max-height: 85vh;
+  background: #ffffff;
+  border: 1px solid #dcebe7;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 58, 54, 0.22);
+}
+
+.qy-pc-modal__head {
+  padding: 18px 22px;
+  border-bottom: 1px solid #edf3f1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f9fdfc;
+}
+
+.qy-pc-modal__head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #191c1e;
+}
+
+.qy-pc-modal__close {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 0;
+  background: #edf4f2;
+  color: #526360;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.qy-pc-modal__body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .qy-pc-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .qy-pc-sidebar {
+    position: static;
+  }
+
+  .qy-pc-side-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .qy-pc-nav-divider {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .qy-pc-topbar__inner {
+    padding: 0 14px;
+    gap: 12px;
+  }
+
+  .qy-pc-topnav {
+    display: none;
+  }
+
+  .qy-pc-main {
+    padding: 18px 14px 48px;
+  }
+
+  .qy-pc-quick-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qy-pc-form-grid,
+  .qy-pc-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qy-pc-side-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qy-pc-promo-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .qy-pc-redeem-row {
+    flex-direction: column;
+  }
+}

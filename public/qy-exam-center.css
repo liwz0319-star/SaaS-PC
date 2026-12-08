@@ -1,0 +1,1982 @@
+/* ==========================================================================
+   青云求职 · 5-Stage Full-Screen Mock Exam Center (#qy-exam-center)
+   Stages: 1. Setup/Login -> 2. Pre-Exam Confirm -> 3. Exam (Right-Side Proctor
+   Camera + Answer Sheet) -> 4. Submit Result & Review -> 5. Exam History
+   ========================================================================== */
+
+#qy-exam-center {
+  position: fixed;
+  inset: 0;
+  z-index: 10025;
+  display: flex;
+  flex-direction: column;
+  background: #f4f8f9;
+  color: #191c1e;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#qy-exam-center.qy-open {
+  opacity: 1;
+}
+
+#qy-exam-center * {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Shared Dark Authoritative Top Bar
+   -------------------------------------------------------------------------- */
+.qy-ec-topbar {
+  height: 54px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 22px;
+  background: linear-gradient(90deg, #0c2636 0%, #103244 55%, #0e2d3d 100%);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  user-select: none;
+}
+
+.qy-ec-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.qy-ec-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.qy-ec-cand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qy-ec-cand-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  color: #e2f1ef;
+  flex-shrink: 0;
+}
+
+.qy-ec-cand-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.qy-ec-cand-role {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.qy-ec-cand-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.qy-ec-cand-ticket {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.qy-ec-topbar__center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.qy-ec-topbar__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.qy-ec-proctor-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  color: #99f6e4;
+}
+
+.qy-ec-proctor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.qy-ec-proctor-pill svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.qy-ec-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.qy-ec-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+
+.qy-ec-timer__label {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.qy-ec-timer__val {
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+.qy-ec-timer__val.qy-warn {
+  color: #fdba74;
+}
+
+.qy-ec-timer__val.qy-danger {
+  color: #fca5a5;
+}
+
+.qy-ec-top-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.qy-ec-top-back:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.qy-ec-top-white {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 7px;
+  border: 0;
+  background: #ffffff;
+  color: #0c2636;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.qy-ec-top-white:hover {
+  background: #f0fdfa;
+}
+
+.qy-ec-submit-btn {
+  height: 34px;
+  padding: 0 18px;
+  border-radius: 7px;
+  border: 0;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.34);
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.qy-ec-submit-btn:hover {
+  filter: brightness(1.06);
+}
+
+.qy-ec-submit-btn:active {
+  transform: scale(0.97);
+}
+
+/* --------------------------------------------------------------------------
+   Shared Scroll Body & Button System
+   -------------------------------------------------------------------------- */
+.qy-ec-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px 32px;
+}
+
+.qy-ec-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 8px;
+  border: 0;
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
+  transition: filter 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.qy-ec-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.3);
+}
+
+.qy-ec-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.qy-ec-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.qy-ec-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid #cbd9d6;
+  background: #ffffff;
+  color: #3c4947;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.qy-ec-btn-outline:hover:not(:disabled) {
+  border-color: #14b8a6;
+  color: #0d9488;
+  background: #f0fdfa;
+}
+
+.qy-ec-btn-outline:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.qy-ec-btn-teal-outline {
+  border-color: #5eead4;
+  color: #0d9488;
+  background: #f0fdfa;
+}
+
+.qy-ec-btn-teal-outline:hover {
+  background: #ccfbf1;
+  border-color: #0ea599;
+}
+
+.qy-ec-link-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #0ea599;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.qy-ec-link-btn:hover {
+  color: #0d9488;
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   STAGE 1: Setup & Candidate Login (Reference Image 1)
+   -------------------------------------------------------------------------- */
+.qy-ec-setup-shell {
+  max-width: 1380px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e2ecea;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(15, 45, 58, 0.05);
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.qy-ec-login-col {
+  padding: 28px 24px;
+  border-right: 1px solid #e8f0ee;
+  background: #fbfdfd;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qy-ec-login-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #191c1e;
+}
+
+.qy-ec-login-sub {
+  margin: -10px 0 2px;
+  font-size: 12.5px;
+  color: #6c7a77;
+}
+
+.qy-ec-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qy-ec-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3c4947;
+}
+
+.qy-ec-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.qy-ec-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #d5e2df;
+  background: #ffffff;
+  color: #191c1e;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.qy-ec-input:focus {
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.14);
+}
+
+.qy-ec-eye-btn {
+  position: absolute;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: #6c7a77;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.qy-ec-eye-btn:hover {
+  background: #f0fdfa;
+  color: #0d9488;
+}
+
+.qy-ec-login-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #6c7a77;
+}
+
+.qy-ec-plan-line {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  font-size: 12.5px;
+  color: #0f766e;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.qy-ec-config-col {
+  padding: 26px 28px 28px;
+  min-width: 0;
+}
+
+.qy-ec-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0ea599;
+  margin-bottom: 4px;
+}
+
+.qy-ec-exam-title {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  color: #191c1e;
+  line-height: 1.3;
+}
+
+.qy-ec-exam-sub {
+  margin: 6px 0 20px;
+  font-size: 13px;
+  color: #6c7a77;
+}
+
+.qy-ec-config-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.qy-ec-sec-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #191c1e;
+  margin: 0 0 4px;
+}
+
+.qy-ec-sec-desc {
+  font-size: 12px;
+  color: #6c7a77;
+  margin: 0 0 12px;
+}
+
+/* Scope Multi-Select Box */
+.qy-ec-scope-box {
+  border: 1px solid #dce8e5;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.qy-ec-scope-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: #f7faf9;
+  border-bottom: 1px solid #e6efed;
+  font-size: 13px;
+  font-weight: 600;
+  color: #191c1e;
+}
+
+.qy-ec-scope-list {
+  max-height: 296px;
+  overflow-y: auto;
+}
+
+.qy-ec-scope-list.qy-collapsed {
+  display: none;
+}
+
+.qy-ec-scope-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid #f0f5f4;
+  font-size: 13px;
+  color: #191c1e;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.qy-ec-scope-row:last-child {
+  border-bottom: 0;
+}
+
+.qy-ec-scope-row:hover {
+  background: #f0fdfa;
+}
+
+.qy-ec-scope-row--all {
+  font-weight: 600;
+  background: #fafdfc;
+}
+
+.qy-ec-scope-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.qy-ec-scope-left input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #0ea599;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.qy-ec-scope-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qy-ec-scope-count {
+  font-size: 12px;
+  color: #6c7a77;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.qy-ec-notice-block {
+  margin-top: 20px;
+}
+
+.qy-ec-notice-list {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #556663;
+}
+
+/* Right Sub-Column: Totals + Question Type Settings + Exam Settings */
+.qy-ec-totals-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  margin-bottom: 16px;
+}
+
+.qy-ec-totals-metrics {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  font-size: 13.5px;
+  color: #3c4947;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-totals-metrics strong {
+  font-size: 21px;
+  font-weight: 800;
+  color: #0d9488;
+  margin: 0 3px;
+}
+
+.qy-ec-preset-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qy-ec-preset-chip {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid #b5ded7;
+  background: #ffffff;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.qy-ec-preset-chip:hover,
+.qy-ec-preset-chip.qy-active {
+  background: #0ea599;
+  border-color: #0ea599;
+  color: #ffffff;
+}
+
+.qy-ec-type-list {
+  border-top: 1px solid #eaf1ef;
+}
+
+.qy-ec-type-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf3f2;
+}
+
+.qy-ec-type-meta {
+  min-width: 0;
+}
+
+.qy-ec-type-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #191c1e;
+}
+
+.qy-ec-type-stock {
+  font-size: 12px;
+  color: #6c7a77;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-type-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.qy-ec-inline-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #6c7a77;
+  white-space: nowrap;
+}
+
+.qy-ec-num-box {
+  width: 72px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid #d5e2df;
+  background: #ffffff;
+  color: #191c1e;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.qy-ec-num-box:focus {
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.14);
+}
+
+.qy-ec-settings-row {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.qy-ec-stepper-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qy-ec-stepper-label {
+  font-size: 12.5px;
+  color: #3c4947;
+  font-weight: 600;
+}
+
+.qy-ec-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border: 1px solid #d5e2df;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.qy-ec-stepper button {
+  width: 32px;
+  height: 100%;
+  border: 0;
+  background: #f7faf9;
+  color: #3c4947;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qy-ec-stepper button:hover {
+  background: #e6faf6;
+  color: #0d9488;
+}
+
+.qy-ec-stepper input {
+  width: 66px;
+  height: 100%;
+  border: 0;
+  border-left: 1px solid #e6efed;
+  border-right: 1px solid #e6efed;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #191c1e;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+/* Toggle Switch */
+.qy-ec-switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 0;
+  background: #cbd8d5;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.qy-ec-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qy-ec-switch[aria-checked="true"] {
+  background: #0ea599;
+}
+
+.qy-ec-switch[aria-checked="true"]::after {
+  transform: translateX(18px);
+}
+
+/* --------------------------------------------------------------------------
+   STAGE 2: Pre-Exam Confirmation (Reference Image 2)
+   -------------------------------------------------------------------------- */
+.qy-ec-confirm-card {
+  max-width: 720px;
+  margin: 18px auto 0;
+  padding: 28px 32px 30px;
+  background: #ffffff;
+  border: 1px solid #e2ecea;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(15, 45, 58, 0.06);
+}
+
+.qy-ec-confirm-title {
+  margin: 0 0 18px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #191c1e;
+}
+
+.qy-ec-info-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid #e4eeec;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.qy-ec-info-cell {
+  padding: 13px 16px;
+  border-right: 1px solid #e4eeec;
+  background: #ffffff;
+}
+
+.qy-ec-info-cell:last-child {
+  border-right: 0;
+}
+
+.qy-ec-info-cell__label {
+  font-size: 12px;
+  color: #6c7a77;
+  margin-bottom: 4px;
+}
+
+.qy-ec-info-cell__val {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #191c1e;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-confirm-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid #e4eeec;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 12px 0 14px;
+}
+
+.qy-ec-confirm-metric {
+  padding: 14px 16px;
+  border-right: 1px solid #e4eeec;
+  border-bottom: 1px solid #e4eeec;
+}
+
+.qy-ec-confirm-metric:nth-child(2n) {
+  border-right: 0;
+}
+
+.qy-ec-confirm-metric:last-child {
+  border-bottom: 0;
+  grid-column: 1 / -1;
+  border-right: 0;
+}
+
+.qy-ec-confirm-metric__num {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #191c1e;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-type-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.qy-ec-type-chip {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #e2ecea;
+  background: #f7faf9;
+  font-size: 12.5px;
+  color: #3c4947;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-type-chip strong {
+  color: #191c1e;
+  margin-left: 4px;
+}
+
+.qy-ec-confirm-notice {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #f4f9f8;
+  border: 1px solid #dcebe7;
+  margin-bottom: 16px;
+}
+
+.qy-ec-confirm-notice h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #191c1e;
+}
+
+.qy-ec-confirm-notice ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #556663;
+}
+
+.qy-ec-confirm-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   STAGE 3: Active Exam Workspace — Question LEFT, Proctor Camera + Sheet RIGHT
+   -------------------------------------------------------------------------- */
+.qy-ec-workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* LEFT: Question Main Column */
+.qy-ec-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  position: relative;
+}
+
+.qy-ec-q-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 26px 40px 36px;
+}
+
+.qy-ec-q-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eaf1ef;
+  margin-bottom: 22px;
+}
+
+.qy-ec-q-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0ea599;
+  margin-bottom: 4px;
+}
+
+.qy-ec-q-index {
+  font-size: 20px;
+  font-weight: 800;
+  color: #191c1e;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-q-index span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6c7a77;
+  margin-left: 4px;
+}
+
+.qy-ec-q-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.qy-ec-type-tag {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.qy-ec-status-tag {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.qy-ec-status-tag--ok {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.qy-ec-status-tag--wrong {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.qy-ec-status-tag--pending {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+.qy-ec-status-tag--empty {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.qy-ec-passage {
+  margin-bottom: 18px;
+  padding: 15px 18px;
+  border-radius: 10px;
+  background: #f7faf9;
+  border: 1px solid #dcebe7;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #2c3a38;
+}
+
+.qy-ec-passage__title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f766e;
+  margin-bottom: 6px;
+}
+
+.qy-ec-stem {
+  margin: 0 0 22px;
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: #191c1e;
+  font-weight: 500;
+  max-width: 860px;
+}
+
+.qy-ec-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 820px;
+}
+
+.qy-ec-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1px solid #e4eeec;
+  background: #ffffff;
+  color: #191c1e;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.qy-ec-opt:hover:not(:disabled) {
+  border-color: #5eead4;
+  background: #f7fefd;
+}
+
+.qy-ec-opt.qy-selected {
+  border-color: #0ea599;
+  background: #f0fdfa;
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.12);
+}
+
+.qy-ec-opt.qy-opt-right {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.qy-ec-opt.qy-opt-wrong {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.qy-ec-opt__badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid #cbd9d6;
+  background: #ffffff;
+  color: #3c4947;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 150ms ease;
+}
+
+.qy-ec-opt__badge--square {
+  border-radius: 6px;
+}
+
+.qy-ec-opt.qy-selected .qy-ec-opt__badge {
+  border-color: #0ea599;
+  background: #0ea599;
+  color: #ffffff;
+}
+
+.qy-ec-opt.qy-opt-right .qy-ec-opt__badge {
+  border-color: #10b981;
+  background: #10b981;
+  color: #ffffff;
+}
+
+.qy-ec-opt.qy-opt-wrong .qy-ec-opt__badge {
+  border-color: #ef4444;
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.qy-ec-text-input {
+  width: 100%;
+  max-width: 560px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid #cbd9d6;
+  font-size: 15px;
+  color: #191c1e;
+  outline: none;
+}
+
+.qy-ec-text-input:focus {
+  border-color: #0ea599;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.14);
+}
+
+.qy-ec-textarea {
+  width: 100%;
+  max-width: 860px;
+  min-height: 150px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #cbd9d6;
+  background: #ffffff;
+  color: #191c1e;
+  font-size: 14.5px;
+  line-height: 1.7;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+}
+
+.qy-ec-textarea:focus {
+  border-color: #0ea599;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.14);
+}
+
+.qy-ec-textarea:disabled {
+  background: #f8fbfa;
+  color: #3c4947;
+}
+
+/* Instant / Review Analysis Box (Reference Image 4) */
+.qy-ec-analysis {
+  margin-top: 24px;
+  max-width: 860px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: #f4f9f8;
+  border: 1px solid #d5eae6;
+}
+
+.qy-ec-analysis__head {
+  font-size: 14px;
+  font-weight: 700;
+  color: #191c1e;
+  margin-bottom: 10px;
+}
+
+.qy-ec-analysis__warn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.qy-ec-analysis__body {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #2c3a38;
+}
+
+.qy-ec-analysis__body p {
+  margin: 6px 0;
+}
+
+.qy-ec-analysis__body strong {
+  color: #0f766e;
+}
+
+/* Sticky Bottom Toolbar (Reference Image 3) */
+.qy-ec-bottombar {
+  height: 62px;
+  flex-shrink: 0;
+  padding: 0 32px;
+  border-top: 1px solid #e4eeec;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qy-ec-bottombar__center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qy-ec-mark-btn.qy-marked {
+  border-color: #f97316;
+  background: #ffedd5;
+  color: #c2410c;
+  font-weight: 600;
+}
+
+.qy-ec-progress-stat {
+  font-size: 13px;
+  color: #6c7a77;
+  font-variant-numeric: tabular-nums;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT SIDEBAR: Proctoring Camera Card + Answer Sheet (User Request + Image 6)
+   -------------------------------------------------------------------------- */
+.qy-ec-sidebar {
+  width: 318px;
+  flex-shrink: 0;
+  border-left: 1px solid #e2ecea;
+  background: #f6faf9;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Simulated Webcam Proctoring Module */
+.qy-ec-cam-card {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid #e2ecea;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.qy-ec-cam-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid #d4e3e0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.qy-ec-cam-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.qy-ec-cam-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7px 9px;
+  background: linear-gradient(180deg, rgba(12, 38, 54, 0.45) 0%, transparent 38%, transparent 68%, rgba(12, 38, 54, 0.45) 100%);
+}
+
+.qy-ec-cam-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.qy-ec-cam-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.68);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.qy-ec-cam-rec::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.85);
+}
+
+.qy-ec-cam-clock {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.62);
+  color: #e2f1ef;
+  font-size: 10.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-cam-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+
+.qy-ec-cam-name {
+  font-weight: 700;
+  color: #191c1e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qy-ec-cam-status {
+  font-size: 11.5px;
+  color: #0d9488;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Answer Sheet Header & Legend */
+.qy-ec-sheet-head {
+  padding: 13px 16px 10px;
+  border-bottom: 1px solid #e4eeec;
+  background: #f6faf9;
+  flex-shrink: 0;
+}
+
+.qy-ec-sheet-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.qy-ec-sheet-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #191c1e;
+}
+
+.qy-ec-sheet-count {
+  font-size: 13px;
+  color: #6c7a77;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-sheet-count strong {
+  color: #0d9488;
+  font-weight: 800;
+}
+
+.qy-ec-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11.5px;
+  color: #556663;
+}
+
+.qy-ec-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.qy-ec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.qy-ec-dot--done { background: #0ea599; }
+.qy-ec-dot--mark { background: #f97316; }
+.qy-ec-dot--empty { background: #ffffff; border: 1.5px solid #cbd5d3; }
+.qy-ec-dot--ok { background: #10b981; }
+.qy-ec-dot--wrong { background: #ef4444; }
+.qy-ec-dot--pending { background: #f59e0b; }
+
+.qy-ec-sheet-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 16px 20px;
+}
+
+.qy-ec-sheet-group {
+  margin-bottom: 14px;
+}
+
+.qy-ec-sheet-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #191c1e;
+}
+
+.qy-ec-sheet-group-head span {
+  font-weight: 500;
+  color: #6c7a77;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.qy-ec-cell {
+  height: 31px;
+  border-radius: 6px;
+  border: 1px solid #d5e2df;
+  background: #ffffff;
+  color: #3c4947;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 130ms ease;
+}
+
+.qy-ec-cell:hover {
+  border-color: #14b8a6;
+  color: #0d9488;
+}
+
+.qy-ec-cell.qy-done {
+  background: #e6faf6;
+  border-color: #5eead4;
+  color: #0f766e;
+}
+
+.qy-ec-cell.qy-marked {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #c2410c;
+}
+
+.qy-ec-cell.qy-ok {
+  background: #ecfdf5;
+  border-color: #34d399;
+  color: #047857;
+}
+
+.qy-ec-cell.qy-wrong {
+  background: #fef2f2;
+  border-color: #f87171;
+  color: #b91c1c;
+}
+
+.qy-ec-cell.qy-pending {
+  background: #fffbeb;
+  border-color: #fbbf24;
+  color: #b45309;
+}
+
+.qy-ec-cell.qy-current {
+  background: #0c2636;
+  border-color: #0c2636;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(12, 38, 54, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   STAGE 4: Result Banner + Review Layout (Reference Image 4)
+   -------------------------------------------------------------------------- */
+.qy-ec-review-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.qy-ec-result-banner {
+  flex-shrink: 0;
+  margin: 14px 20px;
+  padding: 20px 26px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2ecea;
+  box-shadow: 0 6px 20px rgba(15, 45, 58, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.qy-ec-result-left h2 {
+  margin: 2px 0 6px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #191c1e;
+}
+
+.qy-ec-result-left p {
+  margin: 2px 0;
+  font-size: 12.5px;
+  color: #556663;
+}
+
+.qy-ec-result-stats {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.qy-ec-result-kpi {
+  text-align: center;
+  min-width: 78px;
+}
+
+.qy-ec-result-kpi__val {
+  font-size: 22px;
+  font-weight: 800;
+  color: #191c1e;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-result-kpi__val strong {
+  color: #0d9488;
+}
+
+.qy-ec-result-kpi__label {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: #6c7a77;
+}
+
+/* --------------------------------------------------------------------------
+   STAGE 5: Exam History List (Reference Image 5)
+   -------------------------------------------------------------------------- */
+.qy-ec-history-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.qy-ec-history-head {
+  padding: 22px 26px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2ecea;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.qy-ec-history-head h2 {
+  margin: 2px 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #191c1e;
+}
+
+.qy-ec-history-head p {
+  margin: 0;
+  font-size: 13px;
+  color: #6c7a77;
+}
+
+.qy-ec-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qy-ec-history-card {
+  width: 100%;
+  padding: 18px 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2ecea;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.qy-ec-history-card:hover {
+  border-color: #14b8a6;
+  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.1);
+  transform: translateY(-1px);
+}
+
+.qy-ec-history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: #6c7a77;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-history-body {
+  display: grid;
+  grid-template-columns: 110px 1fr 120px;
+  align-items: center;
+  gap: 16px;
+}
+
+.qy-ec-history-score {
+  text-align: center;
+}
+
+.qy-ec-history-score__num {
+  font-size: 30px;
+  font-weight: 800;
+  color: #0ea599;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-history-score__label {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6c7a77;
+}
+
+.qy-ec-history-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #556663;
+}
+
+.qy-ec-history-vals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #191c1e;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ec-empty-box {
+  padding: 48px 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2ecea;
+  text-align: center;
+  color: #6c7a77;
+}
+
+/* --------------------------------------------------------------------------
+   Floating Exam Calculator Widget & Submit Confirmation Modal
+   -------------------------------------------------------------------------- */
+.qy-ec-calc {
+  position: absolute;
+  right: 28px;
+  bottom: 76px;
+  width: 248px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #cbd9d6;
+  box-shadow: 0 18px 42px rgba(12, 38, 54, 0.22);
+  overflow: hidden;
+  z-index: 20;
+}
+
+.qy-ec-calc__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  background: #0c2636;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.qy-ec-calc__close {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qy-ec-calc__display {
+  padding: 12px 14px;
+  background: #f4f9f8;
+  border-bottom: 1px solid #e2ecea;
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #191c1e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qy-ec-calc__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px;
+}
+
+.qy-ec-calc__btn {
+  height: 36px;
+  border-radius: 7px;
+  border: 1px solid #e2ecea;
+  background: #ffffff;
+  color: #191c1e;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qy-ec-calc__btn:hover {
+  background: #f0fdfa;
+  border-color: #5eead4;
+}
+
+.qy-ec-calc__btn--op {
+  background: #f0fdfa;
+  color: #0d9488;
+}
+
+.qy-ec-calc__btn--eq {
+  background: #0ea599;
+  border-color: #0ea599;
+  color: #ffffff;
+}
+
+.qy-ec-calc__btn--eq:hover {
+  background: #0d9488;
+}
+
+.qy-ec-modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 10040;
+  background: rgba(12, 38, 54, 0.48);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.qy-ec-modal-box {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 26px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #dcebe7;
+  box-shadow: 0 24px 56px rgba(12, 38, 54, 0.24);
+}
+
+.qy-ec-modal-box h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #191c1e;
+}
+
+.qy-ec-modal-box p {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #556663;
+}
+
+.qy-ec-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .qy-ec-setup-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .qy-ec-login-col {
+    border-right: 0;
+    border-bottom: 1px solid #e8f0ee;
+  }
+
+  .qy-ec-config-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .qy-ec-topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .qy-ec-proctor-pills,
+  .qy-ec-cand-ticket {
+    display: none;
+  }
+
+  .qy-ec-workspace {
+    flex-direction: column;
+  }
+
+  .qy-ec-sidebar {
+    width: 100%;
+    max-height: 36vh;
+    border-left: 0;
+    border-top: 1px solid #e2ecea;
+  }
+
+  .qy-ec-cam-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+  }
+
+  .qy-ec-cam-frame {
+    width: 120px;
+    flex-shrink: 0;
+  }
+
+  .qy-ec-cam-caption {
+    margin-top: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .qy-ec-q-scroll {
+    padding: 18px 16px 24px;
+  }
+
+  .qy-ec-bottombar {
+    padding: 0 14px;
+    height: auto;
+    min-height: 58px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .qy-ec-info-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .qy-ec-info-cell {
+    border-right: 0;
+    border-bottom: 1px solid #e4eeec;
+  }
+
+  .qy-ec-info-cell:last-child {
+    border-bottom: 0;
+  }
+}

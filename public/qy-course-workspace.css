@@ -1,0 +1,1701 @@
+/* ==========================================================================
+   青云求职 · Brush-Question Studio (刷题工作台) & Unlocked Course Styling
+   Faithful to Reference Practice UI · Lake Teal (#0ea599 / #14b8a6 / #0d9488)
+   ========================================================================== */
+
+/* Unlocked badge on catalog & enterprise cards */
+.qy-unlocked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  background: #e6faf6;
+  border: 1px solid #99f6e4;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.qy-unlocked-pill::before {
+  content: "✓";
+  font-weight: 800;
+}
+
+.qy-unlocked-pill:hover {
+  background: #ccfbf1;
+  border-color: #5eead4;
+}
+
+.qy-unlocked-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid #99f6e4;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 140ms ease;
+}
+
+.qy-unlocked-pdf-btn:hover {
+  background: #0ea599;
+  border-color: #0ea599;
+  color: #ffffff;
+}
+
+/* Unlocked Status Panel replacing paywall box inside .content-page-header */
+.qy-cw-status-card {
+  width: 100%;
+  max-width: 320px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #ffffff 0%, #f0fdfa 100%);
+  border: 1px solid #99f6e4;
+  box-shadow: 0 10px 28px rgba(13, 148, 136, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.qy-cw-status-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qy-cw-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  background: #0ea599;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.qy-cw-status-vip {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f766e;
+  white-space: nowrap;
+}
+
+.qy-cw-status-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #191c1e;
+  line-height: 1.4;
+}
+
+.qy-cw-status-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background: #dcebe7;
+  overflow: hidden;
+}
+
+.qy-cw-status-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #14b8a6 0%, #0d9488 100%);
+  transition: width 260ms ease;
+}
+
+.qy-cw-status-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #556663;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-cw-status-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.qy-cw-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 0;
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.qy-cw-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.qy-cw-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.qy-cw-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.qy-cw-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd9d6;
+  background: #ffffff;
+  color: #3c4947;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.qy-cw-btn-outline:hover:not(:disabled) {
+  border-color: #14b8a6;
+  color: #0d9488;
+  background: #f0fdfa;
+}
+
+.qy-cw-btn-outline:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Practice Studio Shell (Full-Screen Overlay & Inline Main Mount)
+   ========================================================================== */
+#qy-practice-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9980;
+  background: #f4f9f8;
+  display: flex;
+  flex-direction: column;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  color: #191c1e;
+  overflow: hidden;
+}
+
+#qy-course-workspace {
+  margin: 20px auto 36px;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e2ecea;
+  background: #f4f9f8;
+  box-shadow: 0 10px 30px rgba(15, 45, 58, 0.05);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  color: #191c1e;
+}
+
+#qy-course-workspace.qy-ps-standalone {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+}
+
+.qy-ps-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #f4f9f8;
+}
+
+.qy-ps-shell * {
+  box-sizing: border-box;
+}
+
+/* Top Studio Header Bar (Matches Reference Image 3) */
+.qy-ps-topbar {
+  height: 62px;
+  padding: 0 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e6efed;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 20;
+}
+
+.qy-ps-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.qy-ps-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #0d9488;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease;
+}
+
+.qy-ps-back-btn:hover {
+  background: #f0fdfa;
+}
+
+.qy-ps-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #191c1e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+
+/* Segmented Mode Pill Switcher (刷题模式 | 背题模式 | 整卷作答) */
+.qy-ps-mode-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f4f9f8;
+  border: 1px solid #e2ecea;
+  box-shadow: inset 0 1px 2px rgba(15, 45, 58, 0.03);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.qy-ps-mode-tab {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: #556663;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.qy-ps-mode-tab:hover:not(.qy-active) {
+  color: #0d9488;
+  background: rgba(20, 184, 166, 0.08);
+}
+
+.qy-ps-mode-tab.qy-active {
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
+}
+
+.qy-ps-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.qy-ps-timer {
+  font-size: 18px;
+  font-weight: 700;
+  color: #7c8d8a;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+.qy-ps-tools-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 8px;
+  border: 1px solid #99f6e4;
+  background: #ffffff;
+  color: #0d9488;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.qy-ps-tools-btn:hover,
+.qy-ps-tools-btn.qy-open {
+  background: #f0fdfa;
+  border-color: #14b8a6;
+}
+
+/* Tools Popover */
+.qy-ps-tools-pop {
+  position: absolute;
+  top: 46px;
+  right: 0;
+  width: 280px;
+  background: #ffffff;
+  border: 1px solid #dcebe7;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(12, 38, 54, 0.14);
+  padding: 14px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qy-ps-pop-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.qy-ps-pop-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #7c8d8a;
+}
+
+.qy-ps-pop-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qy-ps-chip {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid #dce8e5;
+  background: #ffffff;
+  color: #3c4947;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 130ms ease;
+}
+
+.qy-ps-chip:hover {
+  border-color: #14b8a6;
+  color: #0d9488;
+}
+
+.qy-ps-chip.qy-active {
+  background: #0ea599;
+  border-color: #0ea599;
+  color: #ffffff;
+}
+
+/* Main 2-Column Workspace Canvas */
+.qy-ps-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px 28px;
+}
+
+.qy-ps-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: 18px;
+  align-items: start;
+}
+
+/* Left Main Question Card */
+.qy-ps-card {
+  background: #ffffff;
+  border: 1px solid #e6efed;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(15, 45, 58, 0.03);
+  padding: 22px 26px 30px;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+}
+
+.qy-ps-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.qy-ps-card-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.qy-ps-type-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  color: #0d9488;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.qy-ps-type-badge--mastered {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.qy-ps-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qy-ps-qindex {
+  font-size: 13px;
+  font-weight: 500;
+  color: #8a9b97;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.qy-ps-passage {
+  margin-bottom: 18px;
+  padding: 15px 18px;
+  border-radius: 11px;
+  background: #f4f9f8;
+  border: 1px solid #d7eae6;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #2c3a38;
+}
+
+.qy-ps-passage__title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f766e;
+  margin-bottom: 6px;
+}
+
+.qy-ps-stem {
+  margin: 0 0 26px;
+  font-size: 16.5px;
+  line-height: 1.82;
+  color: #191c1e;
+  font-weight: 500;
+}
+
+.qy-ps-font-sm .qy-ps-stem { font-size: 14.5px; }
+.qy-ps-font-sm .qy-ps-opt { font-size: 13.5px; }
+.qy-ps-font-lg .qy-ps-stem { font-size: 18.5px; }
+.qy-ps-font-lg .qy-ps-opt { font-size: 16px; }
+
+/* Right-aligned Action Bar (收藏题目 | 写笔记 | 题目纠错 | 斩题) */
+.qy-ps-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #edf3f2;
+}
+
+.qy-ps-action-link {
+  border: 0;
+  background: transparent;
+  padding: 2px 4px;
+  color: #0d9488;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 140ms ease, opacity 140ms ease;
+}
+
+.qy-ps-action-link:hover {
+  color: #0f766e;
+  text-decoration: underline;
+}
+
+.qy-ps-action-link.qy-faved {
+  color: #d97706;
+  font-weight: 700;
+}
+
+.qy-ps-action-link.qy-mastered {
+  color: #059669;
+  font-weight: 700;
+}
+
+.qy-ps-action-link.qy-ps-peek-btn {
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1px solid #99f6e4;
+  background: #ffffff;
+  color: #0d9488;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.qy-ps-action-link.qy-ps-peek-btn:hover {
+  background: #f0fdfa;
+  border-color: #14b8a6;
+  color: #0f766e;
+}
+
+.qy-ps-action-link.qy-ps-peek-btn.qy-peek-open {
+  background: #0ea599;
+  border-color: #0ea599;
+  color: #ffffff;
+}
+
+.qy-ps-action-link.qy-ps-peek-btn.qy-peek-open:hover {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+}
+
+/* Option Cards (Matching Reference Image 3 Clean Spacing & Circular Letter Badges) */
+.qy-ps-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 20px;
+}
+
+.qy-ps-opt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 1px solid #e6efed;
+  background: #ffffff;
+  color: #191c1e;
+  font-size: 14.5px;
+  line-height: 1.65;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.qy-ps-opt:hover:not(:disabled) {
+  border-color: #5eead4;
+  background: #f8fefd;
+}
+
+.qy-ps-opt.qy-selected {
+  border-color: #0ea599;
+  background: #f0fdfa;
+  box-shadow: 0 0 0 1px rgba(14, 165, 153, 0.14);
+}
+
+.qy-ps-opt.qy-right {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.qy-ps-opt.qy-wrong {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.qy-ps-opt__letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #eaf7f5;
+  color: #0d9488;
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 140ms ease;
+}
+
+.qy-ps-opt__letter--sq {
+  border-radius: 7px;
+}
+
+.qy-ps-opt.qy-selected .qy-ps-opt__letter {
+  background: #0ea599;
+  color: #ffffff;
+}
+
+.qy-ps-opt.qy-right .qy-ps-opt__letter {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.qy-ps-opt.qy-wrong .qy-ps-opt__letter {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.qy-ps-opt__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.qy-ps-opt__status {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.qy-ps-opt.qy-right .qy-ps-opt__status { color: #059669; }
+.qy-ps-opt.qy-wrong .qy-ps-opt__status { color: #dc2626; }
+
+.qy-ps-multi-submit-row {
+  padding: 14px 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qy-ps-textarea-wrap {
+  padding: 0 20px;
+}
+
+.qy-ps-textarea {
+  width: 100%;
+  min-height: 124px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid #cbd9d6;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #191c1e;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+}
+
+.qy-ps-textarea:focus {
+  border-color: #0ea599;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.14);
+}
+
+/* Explanation Box */
+.qy-ps-explain {
+  margin: 22px 20px 0;
+  padding: 16px 18px;
+  border-radius: 11px;
+  background: #f4f9f8;
+  border: 1px solid #d5eae6;
+}
+
+.qy-ps-explain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.qy-ps-verdict {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.qy-ps-verdict--ok { color: #047857; }
+.qy-ps-verdict--wrong { color: #b91c1c; }
+.qy-ps-verdict--study { color: #0f766e; }
+
+.qy-ps-explain-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.82;
+  color: #2c3a38;
+}
+
+/* Inline Note / Error Report Panels */
+.qy-ps-inline-panel {
+  margin: 16px 20px 0;
+  padding: 14px 16px;
+  border-radius: 11px;
+  background: #fafdfc;
+  border: 1px solid #d7eae6;
+}
+
+.qy-ps-inline-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.qy-ps-note-input {
+  width: 100%;
+  min-height: 70px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #d5e4e1;
+  background: #ffffff;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #191c1e;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+}
+
+.qy-ps-note-input:focus {
+  border-color: #14b8a6;
+}
+
+/* Right Answer Sheet Card (Matches Reference Image 3 Exactly) */
+.qy-ps-sheet {
+  background: #ffffff;
+  border: 1px solid #e6efed;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(15, 45, 58, 0.03);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 178px);
+}
+
+.qy-ps-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #edf3f2;
+}
+
+.qy-ps-sheet-kicker {
+  font-size: 11.5px;
+  color: #8a9b97;
+  line-height: 1.3;
+}
+
+.qy-ps-sheet-title {
+  margin: 3px 0 4px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #191c1e;
+  line-height: 1.25;
+}
+
+.qy-ps-sheet-sub {
+  font-size: 12px;
+  color: #8a9b97;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ps-stats-link {
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  color: #0d9488;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-top: 4px;
+}
+
+.qy-ps-stats-link:hover {
+  text-decoration: underline;
+}
+
+/* 4-Tile KPI Strip (正确 | 错误 | 已答 | 未答) */
+.qy-ps-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.qy-ps-kpi-tile {
+  padding: 11px 4px;
+  border-radius: 12px;
+  border: 1px solid #eaf1ef;
+  background: #ffffff;
+  text-align: center;
+}
+
+.qy-ps-kpi-tile__num {
+  font-size: 19px;
+  font-weight: 800;
+  color: #191c1e;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ps-kpi-tile__num--ok { color: #059669; }
+.qy-ps-kpi-tile__num--wrong { color: #dc2626; }
+.qy-ps-kpi-tile__num--done { color: #0d9488; }
+
+.qy-ps-kpi-tile__label {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #8a9b97;
+}
+
+/* 5-Column Scrollable Answer Sheet Grid */
+.qy-ps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  overflow-y: auto;
+  padding: 2px 4px 4px 2px;
+  min-height: 120px;
+}
+
+.qy-ps-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.qy-ps-grid::-webkit-scrollbar-thumb {
+  background: #c7d9d5;
+  border-radius: 999px;
+}
+
+.qy-ps-cell {
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #e6efed;
+  background: #ffffff;
+  color: #3c4947;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 130ms ease;
+}
+
+.qy-ps-cell:hover {
+  border-color: #14b8a6;
+  color: #0d9488;
+}
+
+.qy-ps-cell.qy-answered {
+  background: #e6faf6;
+  border-color: #5eead4;
+  color: #0f766e;
+}
+
+.qy-ps-cell.qy-ok {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #047857;
+}
+
+.qy-ps-cell.qy-wrong {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.qy-ps-cell.qy-mastered {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.qy-ps-cell.qy-faved::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f97316;
+}
+
+.qy-ps-cell.qy-cur {
+  border: 1.5px solid #0ea599;
+  background: #f0fdfa;
+  color: #0d9488;
+  box-shadow: 0 2px 8px rgba(14, 165, 153, 0.16);
+}
+
+/* Sticky Bottom Footer Bar (Matches Reference Image 3) */
+.qy-ps-footer {
+  background: #ffffff;
+  border-top: 1px solid #e6efed;
+  padding: 12px 24px 10px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.qy-ps-footer-btns {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.qy-ps-nav-prev {
+  flex: 1;
+  max-width: 290px;
+  height: 40px;
+  border-radius: 9px;
+  border: 1px solid #e2ecea;
+  background: #ffffff;
+  color: #4b5d5a;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.qy-ps-nav-prev:hover:not(:disabled) {
+  border-color: #14b8a6;
+  color: #0d9488;
+  background: #f0fdfa;
+}
+
+.qy-ps-nav-prev:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.qy-ps-nav-next {
+  flex: 1;
+  max-width: 290px;
+  height: 40px;
+  border-radius: 9px;
+  border: 0;
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.24);
+  transition: filter 140ms ease, transform 140ms ease;
+}
+
+.qy-ps-nav-next:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.qy-ps-nav-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.qy-ps-nav-submit {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 9px;
+  border: 1px solid #0ea599;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 140ms ease;
+}
+
+.qy-ps-nav-submit:hover {
+  background: #0ea599;
+  color: #ffffff;
+}
+
+.qy-ps-kbd-hint {
+  font-size: 12px;
+  color: #9aa9a6;
+  text-align: center;
+}
+
+/* Floating Calculator Widget inside Tools */
+.qy-ps-calc {
+  position: fixed;
+  right: 28px;
+  bottom: 92px;
+  width: 248px;
+  background: #ffffff;
+  border: 1px solid #cbd9d6;
+  border-radius: 14px;
+  box-shadow: 0 18px 42px rgba(12, 38, 54, 0.22);
+  overflow: hidden;
+  z-index: 10020;
+}
+
+.qy-ps-calc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.qy-ps-calc-close {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.qy-ps-calc-disp {
+  padding: 12px 14px;
+  background: #f4f9f8;
+  border-bottom: 1px solid #e2ecea;
+  text-align: right;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #191c1e;
+  min-height: 48px;
+  word-break: break-all;
+}
+
+.qy-ps-calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px;
+}
+
+.qy-ps-calc-key {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #e2ecea;
+  background: #ffffff;
+  color: #191c1e;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qy-ps-calc-key:hover {
+  background: #f0fdfa;
+  border-color: #5eead4;
+}
+
+.qy-ps-calc-key--eq {
+  background: #0ea599;
+  border-color: #0ea599;
+  color: #ffffff;
+}
+
+/* Results Statistics Modal */
+.qy-ps-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.qy-ps-stats-box {
+  padding: 14px 10px;
+  border-radius: 12px;
+  background: #f4f9f8;
+  border: 1px solid #dcebe7;
+  text-align: center;
+}
+
+.qy-ps-stats-box strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0d9488;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-ps-stats-box span {
+  font-size: 12px;
+  color: #6c7a77;
+}
+
+/* Toast Notification */
+.qy-cw-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 10060;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #0c2636;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 14px 36px rgba(12, 38, 54, 0.28);
+  opacity: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+
+.qy-cw-toast.qy-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Document Preview & Stats Modal */
+.qy-cw-doc-modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 10045;
+  background: rgba(12, 38, 54, 0.48);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.qy-cw-doc-modal {
+  width: 100%;
+  max-width: 660px;
+  max-height: 82vh;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #dcebe7;
+  box-shadow: 0 24px 60px rgba(12, 38, 54, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.qy-cw-doc-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  border-bottom: 1px solid #e6efed;
+  background: #f7faf9;
+}
+
+.qy-cw-doc-modal__head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #191c1e;
+}
+
+.qy-cw-doc-modal__body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #2c3a38;
+}
+
+.qy-cw-doc-modal__body h4 {
+  margin: 14px 0 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.qy-cw-doc-modal__body p {
+  margin: 6px 0;
+}
+
+.qy-cw-empty {
+  padding: 56px 20px;
+  text-align: center;
+  color: #6c7a77;
+  font-size: 14px;
+}
+
+@media (max-width: 980px) {
+  .qy-ps-topbar {
+    height: auto;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .qy-ps-title {
+    max-width: 200px;
+  }
+
+  .qy-ps-container {
+    grid-template-columns: 1fr;
+  }
+
+  .qy-ps-options,
+  .qy-ps-multi-submit-row,
+  .qy-ps-textarea-wrap {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .qy-ps-explain,
+  .qy-ps-inline-panel {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .qy-ps-sheet {
+    max-height: none;
+  }
+
+  .qy-cw-status-card {
+    max-width: 100%;
+  }
+}
+
+/* Suppress legacy '✓ 已开通 · 在线预览' buttons cleanly */
+.qy-unlocked-pdf-btn {
+  display: none !important;
+}
+
+/* Real 5-Question Trial Practice Page Shell */
+body.qy-trial-practice-page {
+  margin: 0;
+  padding: 0;
+  background: #f4f9f8;
+  min-height: 100vh;
+}
+
+body.qy-trial-practice-page #qy-course-workspace.qy-ps-standalone {
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Clean Lake Teal Unlock Card below 1-5 Trial Answer Sheet */
+.qy-ps-trial-card {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f0fdfa 0%, #e6faf6 100%);
+  border: 1px solid #bfece4;
+}
+
+.qy-ps-trial-card__title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f766e;
+  margin-bottom: 5px;
+}
+
+.qy-ps-trial-card__desc {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #4b615e;
+}
+
+.qy-ps-trial-card__btn {
+  width: 100%;
+  height: 36px;
+  border-radius: 9px;
+  border: 0;
+  background: #0ea599;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.qy-ps-trial-card__btn:hover {
+  background: #0d9488;
+  transform: translateY(-1px);
+}
+
+/* Unlock Checkout & Card-Key Redemption Modal (.qy-uc-modal) */
+.qy-uc-modal {
+  max-width: 680px;
+  font-variant-numeric: tabular-nums;
+}
+
+.qy-uc-sub {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: #6c7a77;
+  font-weight: 500;
+}
+
+.qy-uc-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 22px 0;
+  background: #ffffff;
+}
+
+.qy-uc-tab {
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #e2ecea;
+  background: #f5f9f8;
+  color: #526360;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.qy-uc-tab:hover {
+  color: #191c1e;
+  border-color: #bfece4;
+}
+
+.qy-uc-tab.is-active {
+  background: #0ea599;
+  border-color: #0ea599;
+  color: #ffffff;
+}
+
+.qy-uc-body {
+  padding-top: 16px;
+}
+
+.qy-uc-section-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #191c1e;
+  margin-bottom: 10px;
+}
+
+.qy-uc-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.qy-uc-plan {
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #e3eeec;
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.qy-uc-plan:hover {
+  border-color: #7ee3d4;
+}
+
+.qy-uc-plan.is-active {
+  border-color: #0ea599;
+  background: #f0fdfa;
+  box-shadow: 0 6px 18px rgba(14, 165, 153, 0.12);
+}
+
+.qy-uc-plan__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.qy-uc-plan__name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #191c1e;
+}
+
+.qy-uc-plan__tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f766e;
+  background: #ccfbf1;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.qy-uc-plan__price {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0ea599;
+  line-height: 1.15;
+}
+
+.qy-uc-plan__price em {
+  font-style: normal;
+  font-size: 13px;
+  margin-right: 2px;
+}
+
+.qy-uc-plan__price span {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #6c7a77;
+  margin-left: 3px;
+}
+
+.qy-uc-plan__desc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #526360;
+}
+
+.qy-uc-methods {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.qy-uc-method {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1.5px solid #e3eeec;
+  background: #ffffff;
+  color: #3c4947;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.qy-uc-method.is-active {
+  border-color: #0ea599;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.qy-uc-method__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+.qy-uc-qrbox {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #d9ebe7;
+  background: #f8fcfb;
+}
+
+.qy-uc-qrbox__code {
+  flex-shrink: 0;
+  padding: 6px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e4ecea;
+  line-height: 0;
+}
+
+.qy-uc-qrbox__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.qy-uc-qrbox__amount {
+  font-size: 14px;
+  color: #191c1e;
+  margin-bottom: 6px;
+}
+
+.qy-uc-qrbox__amount strong {
+  font-size: 20px;
+  color: #0ea599;
+}
+
+.qy-uc-qrbox__tip {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #4b5e5b;
+}
+
+.qy-uc-qrbox__meta {
+  font-size: 11.5px;
+  color: #7c8d8a;
+  margin-bottom: 12px;
+}
+
+.qy-uc-qrbox__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.qy-uc-link,
+.qy-uc-link-btn {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0ea599;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.qy-uc-link:hover,
+.qy-uc-link-btn:hover {
+  text-decoration: underline;
+}
+
+.qy-uc-redeem {
+  padding: 6px 0 8px;
+}
+
+.qy-uc-redeem__hint {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #526360;
+}
+
+.qy-uc-redeem__row {
+  display: flex;
+  gap: 10px;
+}
+
+.qy-uc-redeem__input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid #cfe3df;
+  background: #ffffff;
+  color: #191c1e;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  outline: none;
+}
+
+.qy-uc-redeem__input:focus {
+  border-color: #0ea599;
+  box-shadow: 0 0 0 3px rgba(14, 165, 153, 0.12);
+}
+
+.qy-uc-redeem__err {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.qy-uc-redeem__sample {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #6c7a77;
+}
+
+@media (max-width: 640px) {
+  .qy-uc-plans {
+    grid-template-columns: 1fr;
+  }
+
+  .qy-uc-qrbox {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .qy-uc-qrbox__actions {
+    justify-content: center;
+  }
+
+  .qy-uc-redeem__row {
+    flex-direction: column;
+  }
+}
+
+

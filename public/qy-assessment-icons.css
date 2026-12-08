@@ -1,0 +1,160 @@
+/* ==========================================================================
+   青云求职 · 性格测评中心 (/assessment) 定制矢量图标体系与卡片精修
+   Replaces raw OS emojis (🧩 🎯 🔬 🦁 💼) with bespoke layered SVG emblems
+   harmonized with the Fresh Teal brand system. 100% React-safe.
+   ========================================================================== */
+
+[data-qy-assess-emoji-hidden="1"] {
+  display: none !important;
+}
+
+/* Top 5 Overview Cards */
+.qy-assess-top-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px 18px !important;
+  border-radius: 20px !important;
+  background: #ffffff !important;
+  border: 1px solid #e4efec !important;
+  box-shadow: 0 6px 20px rgba(15, 58, 54, 0.045);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease !important;
+}
+
+.qy-assess-top-card[data-qy-assess-clickable="1"] {
+  cursor: pointer;
+}
+
+.qy-assess-top-card:hover {
+  transform: translateY(-3px);
+  border-color: #a7e3d8 !important;
+  box-shadow: 0 14px 30px rgba(13, 148, 136, 0.1) !important;
+}
+
+.qy-assess-top-card h3 {
+  margin-top: 12px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #122625 !important;
+  letter-spacing: -0.01em;
+}
+
+.qy-assess-top-card p {
+  margin-top: 4px !important;
+  font-size: 12px !important;
+  color: #627a76 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Icon Vessel Base */
+.qy-assess-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms ease,
+    border-color 180ms ease;
+}
+
+.qy-assess-icon--lg {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+}
+
+.qy-assess-icon--lg svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.qy-assess-icon--sm {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+
+.qy-assess-icon--sm svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.qy-assess-top-card:hover .qy-assess-icon--lg,
+.qy-assess-row:hover .qy-assess-icon--sm {
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Domain-Matched Soft Tinted Vessel Palettes */
+.qy-assess-icon--mbti {
+  background: linear-gradient(148deg, #ecfdf9 0%, #cffaf0 58%, #e0f7ff 100%);
+  border-color: rgba(14, 165, 153, 0.24);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 8px 18px rgba(14, 165, 153, 0.14);
+}
+
+.qy-assess-icon--disc {
+  background: linear-gradient(148deg, #eff8ff 0%, #dbeafe 58%, #e0f2fe 100%);
+  border-color: rgba(14, 165, 233, 0.24);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 8px 18px rgba(37, 99, 235, 0.13);
+}
+
+.qy-assess-icon--big5 {
+  background: linear-gradient(148deg, #eef2ff 0%, #e0e7ff 56%, #d9f9f1 100%);
+  border-color: rgba(99, 102, 241, 0.24);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 8px 18px rgba(79, 70, 229, 0.13);
+}
+
+.qy-assess-icon--pdp {
+  background: linear-gradient(148deg, #fffbeb 0%, #fef0c7 55%, #ffedd5 100%);
+  border-color: rgba(245, 158, 11, 0.26);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 8px 18px rgba(217, 119, 6, 0.14);
+}
+
+.qy-assess-icon--sjt {
+  background: linear-gradient(148deg, #ecfdf5 0%, #d1fae5 56%, #e6faf6 100%);
+  border-color: rgba(16, 185, 129, 0.24);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 8px 18px rgba(5, 150, 105, 0.14);
+}
+
+/* Subtle Bank Card Focus Highlight when jumping from top category card */
+.qy-assess-bank-highlight {
+  border-color: #0ea599 !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 153, 0.16), 0 14px 32px rgba(13, 148, 136, 0.12) !important;
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.qy-assess-row {
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.qy-assess-row:hover {
+  border-color: #bce4dc !important;
+  background-color: #f3fbf9 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qy-assess-top-card,
+  .qy-assess-icon {
+    transition: none !important;
+    transform: none !important;
+  }
+}

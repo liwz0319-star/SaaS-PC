@@ -1,0 +1,8 @@
+{
+  "name": "青云求职 - 校招笔试面试备考平台",
+  "description": "青云求职 — 银行/央国企/私企大厂校招面试备考一站式平台。海量行测专业知识真题、面试技巧、性格测评，AI 智能出题，错题本+做题记录，告别低效复习。",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

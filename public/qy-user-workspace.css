@@ -1,0 +1,1260 @@
+/* ==========================================================================
+   Qingyun User Workspace, Authenticated State & Lake Teal Banner System
+   1. Instant zero-flash hiding of Referral Codes (内推码) & Guest Login Gates
+   2. Native Lake Teal 3D hero banner rendering (zero blue hue-shift distortion)
+   3. Authenticated Application Tracker (投递中心) & Practice History (做题记录)
+   ========================================================================== */
+
+/* 1. Site-Wide Referral Code (内推码) & Guest Banner Suppression */
+.v2-refentry,
+.v2-ref,
+[data-qy-hidden-referral="1"],
+a[href*="referral"],
+a[href*="neitui"] {
+  display: none !important;
+}
+
+.v2-guestbar,
+.v2-apply__gate,
+[data-testid="apply-mpempty-login"],
+[data-qy-hidden-guest="1"] {
+  display: none !important;
+}
+
+/* 2. Native Lake Teal 3D Hero Banners (Jobs, Apply, Info) — No Hue-Rotate Filter */
+img[src*="/hero/jobs"],
+img[src*="/hero/mp-jobs"],
+img[src*="/hero/apply"],
+img[src*="/hero/mp-apply"],
+img[src*="/hero/info"],
+img[src*="/hero/mp-info"],
+img[src*="jobs-teal.jpg"],
+img[src*="apply-teal.jpg"],
+img[src*="info-teal.jpg"] {
+  filter: none !important;
+  object-fit: cover !important;
+  object-position: right center !important;
+}
+
+/* Harmonize v2 Hero container surface & border with new Lake Teal 3D banners */
+.v2-hero,
+.v2-mphero {
+  background: linear-gradient(125deg, #f3fcfa 0%, #e4f8f4 55%, #d6f5ee 100%) !important;
+  border-color: #d6ede8 !important;
+  box-shadow: 0 10px 28px rgba(13, 148, 136, 0.06) !important;
+}
+
+.v2-hero__eyebrow {
+  color: #0ea599 !important;
+}
+
+.v2-hero__title {
+  color: #191c1e !important;
+}
+
+.v2-hero__sub {
+  color: #4b5c59 !important;
+}
+
+/* 3. Authenticated User Account Pill (Main Header + v2 Sidebar) */
+.qy-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 6px;
+  border-radius: 9999px;
+  background: #f0fdfa;
+  border: 1px solid #bfece4;
+  color: #0f766e !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.qy-user-pill:hover {
+  background: #e1faf4;
+  border-color: #7ee3d4;
+  transform: translateY(-1px);
+}
+
+.qy-user-pill__avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #14b8a6, #0d9488);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.qy-user-pill__meta {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #4f6f6a;
+}
+
+/* v2 Sidebar Authenticated Member Card Override */
+.v2-acct[data-qy-authed="1"] {
+  --v2-acct-c: #0ea599 !important;
+  border-color: #cdece6 !important;
+  background: linear-gradient(180deg, #f4fdfa 0%, #ffffff 100%) !important;
+}
+
+.v2-acct[data-qy-authed="1"] .v2-acct__avatar {
+  background: linear-gradient(135deg, #14b8a6, #0d9488) !important;
+  color: #ffffff !important;
+}
+
+.v2-acct[data-qy-authed="1"] .v2-acct__status b {
+  color: #191c1e !important;
+}
+
+.v2-acct[data-qy-authed="1"] .v2-acct__status span {
+  color: #0f766e !important;
+}
+
+/* ==========================================================================
+   4. Shared Lake Teal Workspace Controls (投递中心 + 做题记录)
+   ========================================================================== */
+.qy-ws-shell {
+  width: 100%;
+  margin-top: 18px;
+  font-variant-numeric: tabular-nums;
+  color: #191c1e;
+}
+
+.qy-ws-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.qy-ws-kpi {
+  background: #ffffff;
+  border: 1px solid #dcebe7;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.qy-ws-kpi:hover {
+  border-color: #99e2d8;
+  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.06);
+}
+
+.qy-ws-kpi__label {
+  font-size: 12.5px;
+  color: #6c7a77;
+  font-weight: 500;
+}
+
+.qy-ws-kpi__val {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #191c1e;
+  letter-spacing: -0.02em;
+}
+
+.qy-ws-kpi__val--primary {
+  color: #0ea599;
+}
+
+.qy-ws-kpi__val--amber {
+  color: #d97706;
+}
+
+.qy-ws-kpi__val--green {
+  color: #15803d;
+}
+
+.qy-ws-kpi__sub {
+  font-size: 12px;
+  color: #6c7a77;
+}
+
+.qy-ws-panel {
+  background: #ffffff;
+  border: 1px solid #dcebe7;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.qy-ws-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #edf3f1;
+}
+
+.qy-ws-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #f4f9f8;
+  padding: 4px;
+  border-radius: 11px;
+}
+
+.qy-ws-tab {
+  border: 0;
+  background: transparent;
+  color: #526360;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.qy-ws-tab:hover {
+  color: #191c1e;
+}
+
+.qy-ws-tab[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0ea599;
+  box-shadow: 0 2px 8px rgba(15, 58, 54, 0.07);
+}
+
+.qy-ws-tab__n {
+  margin-left: 4px;
+  font-size: 11.5px;
+  color: #829490;
+  font-weight: 600;
+}
+
+.qy-ws-tab[aria-pressed="true"] .qy-ws-tab__n {
+  color: #0ea599;
+}
+
+.qy-ws-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qy-ws-search {
+  height: 36px;
+  min-width: 200px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #dcebe7;
+  background: #f9fcfb;
+  font-size: 13px;
+  color: #191c1e;
+  outline: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.qy-ws-search:focus {
+  border-color: #0ea599;
+  background: #ffffff;
+}
+
+.qy-ws-btn {
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 10px;
+  border: 1px solid #dcebe7;
+  background: #ffffff;
+  color: #191c1e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.qy-ws-btn:hover {
+  border-color: #0ea599;
+  color: #0ea599;
+  background: #f0fdfa;
+}
+
+.qy-ws-btn--primary {
+  background: #0ea599;
+  border-color: #0ea599;
+  color: #ffffff !important;
+}
+
+.qy-ws-btn--primary:hover {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff !important;
+}
+
+.qy-ws-btn--danger:hover {
+  border-color: #fca5a5;
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+/* Table & Row Styles for Application Tracker */
+.qy-apply-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.qy-apply-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.qy-apply-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6c7a77;
+  padding: 12px 16px;
+  background: #f8fbfa;
+  border-bottom: 1px solid #edf3f1;
+  white-space: nowrap;
+}
+
+.qy-apply-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0f5f3;
+  vertical-align: middle;
+}
+
+.qy-apply-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.qy-apply-table tbody tr:hover {
+  background: #f9fdfc;
+}
+
+.qy-apply-company {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #191c1e;
+  line-height: 1.35;
+}
+
+.qy-apply-meta {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #6c7a77;
+}
+
+.qy-apply-job {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #273432;
+}
+
+.qy-apply-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #d5e8e4;
+  background: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #191c1e;
+  cursor: pointer;
+  outline: none;
+}
+
+.qy-apply-select[data-status="offer"] {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.qy-apply-select[data-status="interview"] {
+  border-color: #7ee3d4;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.qy-apply-select[data-status="written"] {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.qy-apply-select[data-status="rejected"],
+.qy-apply-select[data-status="withdrew"] {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.qy-apply-remark {
+  width: 100%;
+  min-width: 150px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 12.5px;
+  color: #3c4947;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.qy-apply-remark:hover {
+  background: #f4f9f8;
+  border-color: #e1eeeb;
+}
+
+.qy-apply-remark:focus {
+  background: #ffffff;
+  border-color: #0ea599;
+}
+
+.qy-apply-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.qy-apply-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0ea599;
+  text-decoration: none;
+}
+
+.qy-apply-link:hover {
+  text-decoration: underline;
+}
+
+.qy-apply-del {
+  border: 0;
+  background: transparent;
+  color: #8b9a97;
+  font-size: 12.5px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.qy-apply-del:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* Modal for Adding New Application */
+.qy-ws-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: rgba(15, 36, 34, 0.42);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.qy-ws-modal {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border: 1px solid #dcebe7;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(15, 58, 54, 0.18);
+}
+
+.qy-ws-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.qy-ws-modal__title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #191c1e;
+  margin: 0;
+}
+
+.qy-ws-modal__close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 0;
+  background: #f4f9f8;
+  color: #526360;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.qy-ws-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.qy-ws-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.qy-ws-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3c4947;
+}
+
+.qy-ws-field input,
+.qy-ws-field select {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #d5e6e2;
+  background: #ffffff;
+  font-size: 13.5px;
+  color: #191c1e;
+  outline: none;
+}
+
+.qy-ws-field input:focus,
+.qy-ws-field select:focus {
+  border-color: #0ea599;
+}
+
+.qy-ws-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.qy-ws-modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   5. Dedicated Practice History Page (/history/attempts)
+   ========================================================================== */
+.qy-attempts-page {
+  min-height: 100vh;
+  background: #f4f9f8;
+  color: #191c1e;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.qy-attempts-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e4ece9;
+}
+
+.qy-attempts-header__inner {
+  max-width: 1152px;
+  margin: 0 auto;
+  height: 64px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.qy-attempts-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #191c1e;
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.qy-attempts-brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.qy-attempts-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.qy-attempts-nav a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #526360;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.qy-attempts-nav a:hover,
+.qy-attempts-nav a[aria-current="page"] {
+  color: #0ea599;
+  border-bottom-color: #0ea599;
+}
+
+.qy-attempts-main {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.qy-attempts-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.qy-attempts-head h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #191c1e;
+}
+
+.qy-attempts-head p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #6c7a77;
+}
+
+.qy-attempt-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.qy-attempt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf3f1;
+  transition: background-color 0.15s ease;
+}
+
+.qy-attempt-row:last-child {
+  border-bottom: 0;
+}
+
+.qy-attempt-row:hover {
+  background: #f9fdfc;
+}
+
+.qy-attempt-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.qy-attempt-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #191c1e;
+  margin: 0 0 6px;
+}
+
+.qy-attempt-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #6c7a77;
+}
+
+.qy-attempt-prog {
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.qy-attempt-prog__top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #526360;
+  margin-bottom: 6px;
+}
+
+.qy-attempt-prog__bar {
+  height: 7px;
+  border-radius: 9999px;
+  background: #eaf3f1;
+  overflow: hidden;
+}
+
+.qy-attempt-prog__fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #14b8a6, #0ea599);
+}
+
+.qy-attempt-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.qy-ws-empty {
+  padding: 52px 20px;
+  text-align: center;
+  color: #6c7a77;
+}
+
+.qy-ws-empty h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #191c1e;
+}
+
+.qy-ws-empty p {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+}
+
+.qy-ws-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  z-index: 9999;
+  background: #0f3e3a;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(15, 62, 58, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.qy-ws-toast.is-open {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 900px) {
+  .qy-ws-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .qy-attempt-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .qy-attempt-prog {
+    width: 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  .qy-attempts-header__inner {
+    padding: 0 14px;
+  }
+
+  .qy-attempts-nav {
+    display: none;
+  }
+
+  .qy-attempts-main {
+    padding: 20px 14px 48px;
+  }
+
+  .qy-ws-toolbar {
+    padding: 14px;
+  }
+
+  .qy-ws-search {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .qy-ws-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   6. 选岗中心 4-Column Recommendation Job Cards Grid (Reference Image 2)
+   ========================================================================== */
+.v2-jobs-page .v2-cards,
+.v2-jobs-page .v2-viewrow,
+.v2-jobs-page .v2-pager {
+  display: none !important;
+}
+
+.qy-jobs-showcase {
+  margin-top: 22px;
+  font-variant-numeric: tabular-nums;
+  color: #191c1e;
+}
+
+.qy-jobs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.qy-jobs-head__left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qy-jobs-num {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0ea599;
+  letter-spacing: 0.04em;
+}
+
+.qy-jobs-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: #191c1e;
+  letter-spacing: -0.02em;
+}
+
+.qy-jobs-count {
+  font-size: 13px;
+  color: #6c7a77;
+  font-weight: 500;
+}
+
+.qy-jobs-head__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.qy-jobs-fav-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #526360;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.qy-jobs-fav-filter:hover {
+  background: #f0f5f4;
+  color: #191c1e;
+}
+
+.qy-jobs-fav-filter[aria-pressed="true"] {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.qy-jobs-fav-heart {
+  color: #f43f5e;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.qy-jobs-resume-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0ea599 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.qy-jobs-resume-link:hover {
+  color: #0f766e !important;
+  text-decoration: underline !important;
+}
+
+/* 4-Column Responsive Card Grid */
+.qy-jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.qy-job-card {
+  background: #ffffff;
+  border: 1px solid #e6eeec;
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 232px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.qy-job-card:hover {
+  border-color: #8de3d6;
+  box-shadow: 0 12px 28px rgba(13, 148, 136, 0.08);
+  transform: translateY(-2px);
+}
+
+.qy-job-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qy-job-match {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: #e6faf6;
+  color: #0ea599;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.qy-job-heart {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.qy-job-heart:hover {
+  color: #f43f5e;
+  background: #fff1f2;
+}
+
+.qy-job-heart.is-faved {
+  color: #f43f5e;
+}
+
+.qy-job-card__company {
+  margin: 10px 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #191c1e;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qy-job-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qy-job-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #f3f5f7;
+  color: #526360;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.qy-job-tag__txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qy-job-citybox {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f4f6f7;
+  color: #526360;
+  font-size: 12px;
+  line-height: 1.55;
+  max-height: 82px;
+  overflow-y: auto;
+  word-break: break-word;
+}
+
+.qy-job-roles {
+  margin-top: 9px;
+  font-size: 12px;
+  color: #6c7a77;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.qy-job-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f4;
+}
+
+.qy-job-btn-detail {
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid #dce6e4;
+  background: #ffffff;
+  color: #334240;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.qy-job-btn-detail:hover {
+  border-color: #0ea599;
+  color: #0ea599;
+  background: #f0fdfa;
+}
+
+.qy-job-btn-apply {
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid #0ea599;
+  background: #0ea599;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.qy-job-btn-apply:hover {
+  background: #0d9488;
+  border-color: #0d9488;
+}
+
+.qy-job-btn-apply.is-applied {
+  background: #e6faf6;
+  border-color: #99e2d8;
+  color: #0f766e;
+}
+
+.qy-job-btn-apply.is-applied:hover {
+  background: #d2f6ef;
+}
+
+/* Skeleton Cards while Loading */
+.qy-job-card--skel {
+  pointer-events: none;
+  background: linear-gradient(90deg, #ffffff 25%, #f4f9f8 50%, #ffffff 75%);
+  background-size: 200% 100%;
+  animation: qyJobSkel 1.2s ease-in-out infinite;
+}
+
+@keyframes qyJobSkel {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Pagination */
+.qy-jobs-pager {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.qy-jobs-pager__info {
+  font-size: 13px;
+  color: #526360;
+  font-weight: 600;
+}
+
+/* Job Detail Modal */
+.qy-job-modal {
+  width: 100%;
+  max-width: 600px;
+  max-height: 82vh;
+  background: #ffffff;
+  border: 1px solid #dcebe7;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 58, 54, 0.22);
+}
+
+.qy-job-modal__head {
+  padding: 18px 22px;
+  border-bottom: 1px solid #edf3f1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f9fdfc;
+}
+
+.qy-job-modal__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #191c1e;
+}
+
+.qy-job-modal__sub {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #6c7a77;
+}
+
+.qy-job-modal__body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qy-job-modal__sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f766e;
+  margin-bottom: 6px;
+}
+
+.qy-job-pos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qy-job-pos-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #e6eeec;
+  background: #ffffff;
+}
+
+.qy-job-pos-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #191c1e;
+}
+
+.qy-job-pos-meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #6c7a77;
+}
+
+.qy-job-modal__foot {
+  padding: 14px 22px;
+  border-top: 1px solid #edf3f1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+}
+
+@media (max-width: 1180px) {
+  .qy-jobs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 840px) {
+  .qy-jobs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .qy-jobs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

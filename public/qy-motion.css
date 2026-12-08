@@ -1,0 +1,733 @@
+/* ==========================================================================
+   青云求职 · Micro-Interaction Loader & Smooth Placeholder Transition System
+   Compositor-only motion (transform, opacity, filter) · prefers-reduced-motion aware
+   ========================================================================== */
+
+:root {
+  --qy-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --qy-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --qy-azure: #14b8a6;
+  --qy-azure-deep: #0d9488;
+  --qy-azure-soft: #2dd4bf;
+  --qy-surface-tint: #f0fdfa;
+  --qy-surface-sheen: #ffffff;
+  --qy-track: #d9eeea;
+}
+
+/* --------------------------------------------------------------------------
+   1. Replace Static Page-Level Skeleton ([aria-busy="true"][aria-label="页面加载中"])
+      with Brand-Native "青云跃升" Orbital Micro-Interaction Loader (Zero Hydration Risk)
+   -------------------------------------------------------------------------- */
+.content-page[aria-busy="true"][aria-label="页面加载中"] {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(360px, 56vh, 540px);
+  padding-top: 3rem !important;
+  padding-bottom: 4rem !important;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Hide the generic 6-card gray skeleton grid & header bars without mutating React DOM */
+.content-page[aria-busy="true"][aria-label="页面加载中"] > .content-page-header,
+.content-page[aria-busy="true"][aria-label="页面加载中"] > .grid {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Pure-CSS First-Paint Orbital Emblem (renders immediately before JS loads) */
+.content-page[aria-busy="true"][aria-label="页面加载中"]::before {
+  content: "";
+  display: block;
+  width: 84px;
+  height: 84px;
+  border-radius: 9999px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232dd4bf'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='18' y='18' width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cg transform='translate(24,24) scale(0.52)'%3E%3Cpath d='M45.53 12.56L42.85 13.45L40.05 14.91L38.04 16.36L35.25 19.15L33.91 20.94L32.23 24.18L31.34 27.20L31.22 29.10L30.89 29.66L26.75 29.99L24.18 30.78L23.29 31.34L22.51 31.56L20.05 33.24L17.36 36.03L15.46 39.16L14.68 41.06L14.57 42.06L14.01 43.85L13.90 48.21L14.68 51.90L15.24 52.91L15.69 54.25L17.14 56.48L18.93 58.27L21.50 59.72L23.51 60.17L25.41 60.28L27.87 59.95L30.89 58.94L34.91 56.71L39.49 53.24L43.74 49.22L45.86 46.87L48.44 43.63L49.44 41.95L50.22 41.06L50.34 40.39L48.55 39.61L46.09 38.94L45.64 38.38L45.64 38.15L46.09 37.71L47.21 37.48L48.10 36.92L48.99 36.70L49.89 36.14L52.46 35.14L53.35 34.58L54.25 34.35L55.14 33.79L56.26 33.46L58.94 32.12L59.84 31.89L61.29 31.11L61.96 31.11L62.29 31.56L62.52 34.13L62.96 36.14L63.08 38.04L63.75 41.73L64.19 45.98L63.97 46.20L63.41 46.20L60.62 44.30L59.72 44.19L57.04 47.43L52.24 53.80L49.11 58.49L48.66 59.50L48.21 59.95L47.76 60.95L46.54 62.85L45.42 65.31L44.97 65.87L44.75 66.76L44.19 67.66L43.96 68.66L43.41 69.67L43.18 70.79L42.51 72.46L42.29 73.92L41.84 75.04L40.95 80.62L40.84 87.44L41.17 87.89L66.21 87.78L67.77 88.00L68.11 87.78L67.99 87.33L65.98 86.10L60.84 81.63L58.16 78.84L55.92 76.04L55.70 75.48L55.03 74.70L54.69 73.81L54.36 73.47L54.14 72.69L53.46 71.46L52.91 68.89L53.13 67.32L53.35 66.76L54.47 65.65L56.59 64.86L67.77 64.86L71.35 64.42L75.71 62.96L76.26 62.52L77.38 62.07L79.28 60.73L81.85 58.27L83.42 56.15L84.98 53.02L85.76 50.45L86.10 48.21L86.10 44.64L85.88 42.85L85.21 40.95L85.21 40.50L84.20 38.15L82.52 35.58L80.96 33.91L79.17 32.45L76.04 30.78L73.92 30.11L71.35 29.77L70.01 29.88L69.34 29.55L68.33 24.74L66.65 21.16L64.98 18.82L62.63 16.47L61.62 15.69L59.16 14.12L58.38 13.90L57.49 13.34L54.14 12.34L51.34 12.00L49.22 12.00Z' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E") center / 72px 72px no-repeat;
+  border: 1.5px solid #ccfbf1;
+  border-top-color: #14b8a6;
+  border-right-color: #2dd4bf;
+  box-shadow: 0 14px 36px rgba(13, 148, 136, 0.14);
+  animation: qy-emblem-float 2.2s ease-in-out infinite;
+}
+
+.content-page[aria-busy="true"][aria-label="页面加载中"]::after {
+  content: "正在为您准备页面内容";
+  display: block;
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #3c4947;
+  animation: qy-text-breathe 1.8s ease-in-out infinite;
+}
+
+/* When the enhanced JS interactive stage is active, avoid double visual */
+html[data-qy-stage-open="true"] .content-page[aria-busy="true"][aria-label="页面加载中"]::before,
+html[data-qy-stage-open="true"] .content-page[aria-busy="true"][aria-label="页面加载中"]::after {
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Smooth Initial Boot-to-Content Choreography (Zero DOM Mutation Before Hydration)
+   -------------------------------------------------------------------------- */
+html[data-qy-boot="loading"] main {
+  position: relative;
+  min-height: calc(100vh - 64px);
+}
+
+html[data-qy-boot="loading"] main > * {
+  opacity: 0 !important;
+  transform: translate3d(0, 12px, 0) !important;
+  pointer-events: none;
+}
+
+/* Pure CSS Boot Stage Layer on <main> while hydrating (zero extra DOM nodes!) */
+html[data-qy-boot="loading"] main::before {
+  content: "";
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: radial-gradient(circle at 50% 38%, rgba(240, 253, 250, 0.95) 0%, rgba(244, 249, 248, 0.97) 62%);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 280ms var(--qy-ease-out);
+}
+
+html[data-qy-boot="loading"] main::after {
+  content: "";
+  position: fixed;
+  top: calc(50% - 28px);
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  margin-left: -42px;
+  margin-top: -42px;
+  z-index: 41;
+  border-radius: 9999px;
+  border: 2px solid #ccfbf1;
+  border-top-color: #14b8a6;
+  border-right-color: #2dd4bf;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232dd4bf'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='20' y='20' width='60' height='60' rx='16' fill='url(%23g)'/%3E%3Cg transform='translate(25,25) scale(0.5)'%3E%3Cpath d='M45.53 12.56L42.85 13.45L40.05 14.91L38.04 16.36L35.25 19.15L33.91 20.94L32.23 24.18L31.34 27.20L31.22 29.10L30.89 29.66L26.75 29.99L24.18 30.78L23.29 31.34L22.51 31.56L20.05 33.24L17.36 36.03L15.46 39.16L14.68 41.06L14.57 42.06L14.01 43.85L13.90 48.21L14.68 51.90L15.24 52.91L15.69 54.25L17.14 56.48L18.93 58.27L21.50 59.72L23.51 60.17L25.41 60.28L27.87 59.95L30.89 58.94L34.91 56.71L39.49 53.24L43.74 49.22L45.86 46.87L48.44 43.63L49.44 41.95L50.22 41.06L50.34 40.39L48.55 39.61L46.09 38.94L45.64 38.38L45.64 38.15L46.09 37.71L47.21 37.48L48.10 36.92L48.99 36.70L49.89 36.14L52.46 35.14L53.35 34.58L54.25 34.35L55.14 33.79L56.26 33.46L58.94 32.12L59.84 31.89L61.29 31.11L61.96 31.11L62.29 31.56L62.52 34.13L62.96 36.14L63.08 38.04L63.75 41.73L64.19 45.98L63.97 46.20L63.41 46.20L60.62 44.30L59.72 44.19L57.04 47.43L52.24 53.80L49.11 58.49L48.66 59.50L48.21 59.95L47.76 60.95L46.54 62.85L45.42 65.31L44.97 65.87L44.75 66.76L44.19 67.66L43.96 68.66L43.41 69.67L43.18 70.79L42.51 72.46L42.29 73.92L41.84 75.04L40.95 80.62L40.84 87.44L41.17 87.89L66.21 87.78L67.77 88.00L68.11 87.78L67.99 87.33L65.98 86.10L60.84 81.63L58.16 78.84L55.92 76.04L55.70 75.48L55.03 74.70L54.69 73.81L54.36 73.47L54.14 72.69L53.46 71.46L52.91 68.89L53.13 67.32L53.35 66.76L54.47 65.65L56.59 64.86L67.77 64.86L71.35 64.42L75.71 62.96L76.26 62.52L77.38 62.07L79.28 60.73L81.85 58.27L83.42 56.15L84.98 53.02L85.76 50.45L86.10 48.21L86.10 44.64L85.88 42.85L85.21 40.95L85.21 40.50L84.20 38.15L82.52 35.58L80.96 33.91L79.17 32.45L76.04 30.78L73.92 30.11L71.35 29.77L70.01 29.88L69.34 29.55L68.33 24.74L66.65 21.16L64.98 18.82L62.63 16.47L61.62 15.69L59.16 14.12L58.38 13.90L57.49 13.34L54.14 12.34L51.34 12.00L49.22 12.00Z' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E") center / 68px 68px no-repeat;
+  box-shadow: 0 18px 40px rgba(13, 148, 136, 0.16);
+  pointer-events: none;
+  animation: qy-emblem-float 2.2s ease-in-out infinite;
+}
+
+/* Once interactive stage takes over, yield CSS pseudo-layer cleanly */
+html[data-qy-stage-open="true"] main::before,
+html[data-qy-stage-open="true"] main::after {
+  display: none !important;
+}
+
+/* Smooth Content Entrance when Boot Transitions to Revealing */
+html[data-qy-boot="revealing"] main > * {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+  transition:
+    opacity 400ms var(--qy-ease-out),
+    transform 440ms var(--qy-ease-out);
+}
+
+html[data-qy-boot="ready"] main > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Enhanced Interactive Micro-Interaction Stage (#qy-stage-loader)
+      Mounted safely after hydration for initial polish & SPA route transitions
+   -------------------------------------------------------------------------- */
+#qy-stage-loader {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 42%, rgba(240, 253, 250, 0.94) 0%, rgba(244, 249, 248, 0.97) 64%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 300ms var(--qy-ease-out),
+    visibility 300ms var(--qy-ease-out);
+}
+
+#qy-stage-loader.qy-stage--visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#qy-stage-loader.qy-stage--exiting {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+}
+
+.qy-loader-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transform: translate3d(0, 8px, 0) scale(0.97);
+  opacity: 0;
+  transition:
+    transform 340ms var(--qy-ease-out),
+    opacity 280ms var(--qy-ease-out);
+}
+
+#qy-stage-loader.qy-stage--visible .qy-loader-core {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+}
+
+#qy-stage-loader.qy-stage--exiting .qy-loader-core {
+  transform: translate3d(0, -10px, 0) scale(0.96);
+  opacity: 0;
+}
+
+/* Interactive Emblem Orbit Assembly */
+.qy-orbit-btn {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 200ms var(--qy-ease-out);
+}
+
+.qy-orbit-btn:focus-visible {
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.24);
+}
+
+.qy-orbit-btn:active .qy-emblem-card {
+  transform: scale(0.93);
+}
+
+.qy-orbit-ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid #ccfbf1;
+}
+
+.qy-orbit-ring-outer::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  border-top-color: #14b8a6;
+  border-right-color: #2dd4bf;
+  animation: qy-orbit-spin 1.35s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+.qy-orbit-ring-inner {
+  position: absolute;
+  inset: 11px;
+  border-radius: 9999px;
+  border: 1px dashed rgba(20, 184, 166, 0.28);
+  animation: qy-orbit-spin-rev 6s linear infinite;
+}
+
+.qy-orbit-halo {
+  position: absolute;
+  inset: 14px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.15) 0%, transparent 72%);
+  animation: qy-halo-pulse 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.qy-orbit-ripple {
+  position: absolute;
+  inset: 12px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(20, 184, 166, 0.48);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.qy-orbit-ripple.qy-rippling {
+  animation: qy-tap-ripple 620ms var(--qy-ease-out) forwards;
+}
+
+.qy-emblem-card {
+  position: relative;
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 45%, #0d9488 100%);
+  box-shadow:
+    0 12px 26px rgba(13, 148, 136, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  transition: transform 220ms var(--qy-ease-spring), box-shadow 220ms var(--qy-ease-out);
+}
+
+.qy-orbit-btn:hover .qy-emblem-card {
+  box-shadow:
+    0 16px 32px rgba(13, 148, 136, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.qy-emblem-card svg {
+  width: 40px;
+  height: 40px;
+  animation: qy-cloud-bob 2.4s ease-in-out infinite;
+}
+
+/* Staggered Career-Ascent Wave Bars */
+.qy-wave-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  height: 18px;
+}
+
+.qy-wave-bars span {
+  display: block;
+  width: 3.5px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #2dd4bf 0%, #0ea599 100%);
+  transform-origin: bottom center;
+  animation: qy-bar-wave 1.15s var(--qy-ease-spring) infinite;
+}
+
+.qy-wave-bars span:nth-child(1) {
+  height: 10px;
+  animation-delay: 0ms;
+}
+
+.qy-wave-bars span:nth-child(2) {
+  height: 16px;
+  animation-delay: 140ms;
+}
+
+.qy-wave-bars span:nth-child(3) {
+  height: 12px;
+  animation-delay: 280ms;
+}
+
+.qy-wave-bars span:nth-child(4) {
+  height: 15px;
+  animation-delay: 420ms;
+}
+
+/* Clean Unboxed Caption & Hairline Shimmer Rail */
+.qy-loader-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.qy-loader-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #3c4947;
+  font-weight: 500;
+  transition: opacity 180ms ease;
+}
+
+.qy-loader-label strong {
+  color: #191c1e;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.qy-loader-sep {
+  color: #bbcac6;
+}
+
+.qy-loader-track {
+  position: relative;
+  width: 156px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: var(--qy-track);
+  overflow: hidden;
+}
+
+.qy-loader-beam {
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent 0%, #14b8a6 45%, #2dd4bf 75%, transparent 100%);
+  animation: qy-beam-slide 1.25s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   4. Top Precision Route-Transition Progress Beam (#qy-route-progress)
+   -------------------------------------------------------------------------- */
+#qy-route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+#qy-route-progress.qy-progress--active {
+  opacity: 1;
+}
+
+#qy-route-progress .qy-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #0d9488 0%, #14b8a6 65%, #2dd4bf 100%);
+  box-shadow: 0 0 10px rgba(20, 184, 166, 0.45);
+  transition: transform 260ms var(--qy-ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   5. Refined Inline Skeletons & Staggered Glass-Sheen Placeholders
+      (Jobs .v2-jcard--skeleton, Header auth pulse, and generic .skeleton blocks)
+   -------------------------------------------------------------------------- */
+.skeleton,
+.v2-jcard--skeleton {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    104deg,
+    #ebf3f1 0%,
+    #f5faf9 38%,
+    #ffffff 50%,
+    #f5faf9 62%,
+    #ebf3f1 100%
+  ) 0 0 / 240% 100% !important;
+  animation: qy-glass-sheen 1.65s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+}
+
+/* Staggered wave across adjacent job skeleton cards */
+.v2-cards .v2-jcard--skeleton {
+  border: 1px solid #e3ece9;
+  transition: opacity 260ms var(--qy-ease-out), transform 260ms var(--qy-ease-out);
+}
+.v2-cards .v2-jcard--skeleton:nth-child(2) { animation-delay: 110ms !important; }
+.v2-cards .v2-jcard--skeleton:nth-child(3) { animation-delay: 220ms !important; }
+.v2-cards .v2-jcard--skeleton:nth-child(4) { animation-delay: 330ms !important; }
+.v2-cards .v2-jcard--skeleton:nth-child(5) { animation-delay: 440ms !important; }
+.v2-cards .v2-jcard--skeleton:nth-child(6) { animation-delay: 550ms !important; }
+
+/* Upgrade the harsh navbar auth pill pulse to a softer directional sheen */
+header .animate-pulse {
+  background: linear-gradient(100deg, #ebf3f1 20%, #f7faf9 50%, #ebf3f1 80%) 0 0 / 220% 100% !important;
+  animation: qy-glass-sheen 1.5s ease-in-out infinite !important;
+}
+
+/* Hide removed legacy fallback auth group */
+.qy-header-auth,
+[data-qy-auth-actions="true"] {
+  display: none !important;
+}
+
+.qy-auth-login,
+.qy-auth-register {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 200ms var(--qy-ease-out),
+    transform 180ms var(--qy-ease-out),
+    filter 180ms ease;
+}
+
+.qy-auth-login {
+  padding: 0 14px;
+  color: #3c4947;
+  border: 1px solid #bbcac6;
+  background: #ffffff;
+}
+
+.qy-auth-login:hover {
+  color: #0ea599;
+  border-color: #2dd4bf;
+  background: #f0fdfa;
+}
+
+.qy-auth-register {
+  padding: 0 15px;
+  color: #ffffff;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.24);
+}
+
+.qy-auth-register:hover {
+  color: #ffffff;
+  filter: brightness(1.04);
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.34);
+  transform: translateY(-0.5px);
+}
+
+.qy-auth-login:active,
+.qy-auth-register:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .qy-header-auth {
+    gap: 6px;
+  }
+
+  .qy-auth-login {
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+
+  .qy-auth-register {
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Deferred / Lazy-Loaded Image Smooth Blur-Up & Dissolve Transitions
+   -------------------------------------------------------------------------- */
+img.qy-img-pending {
+  opacity: 0;
+  filter: blur(7px);
+  transform: scale(1.018);
+  background-color: #edf7f5;
+  will-change: opacity, filter, transform;
+}
+
+img.qy-img-pending.qy-art-teal {
+  filter: blur(7px) hue-rotate(-44deg) saturate(0.95) brightness(1.01) !important;
+}
+
+img.qy-img-loaded {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+  transition:
+    opacity 400ms var(--qy-ease-out),
+    filter 440ms var(--qy-ease-out),
+    transform 440ms var(--qy-ease-out);
+}
+
+img.qy-img-loaded.qy-art-teal {
+  filter: blur(0) hue-rotate(-44deg) saturate(0.95) brightness(1.01) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Smooth Dynamic Card / Section Reveal & Below-the-Fold Scroll Transitions
+   -------------------------------------------------------------------------- */
+.qy-reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  will-change: opacity, transform;
+}
+
+.qy-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 420ms var(--qy-ease-out) var(--qy-delay, 0ms),
+    transform 460ms var(--qy-ease-out) var(--qy-delay, 0ms);
+}
+
+.qy-reveal-settled {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* Smooth swap-in animation when real content replaces a skeleton */
+@keyframes qy-card-swap-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.qy-swap-in {
+  animation: qy-card-swap-in 380ms var(--qy-ease-out) both;
+  animation-delay: var(--qy-delay, 0ms);
+}
+
+/* --------------------------------------------------------------------------
+   8. Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes qy-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes qy-orbit-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes qy-emblem-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) scale(1.015);
+  }
+}
+
+@keyframes qy-cloud-bob {
+  0%, 100% {
+    transform: translate3d(0, 1px, 0);
+  }
+  50% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes qy-halo-pulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes qy-tap-ripple {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes qy-bar-wave {
+  0%, 100% {
+    transform: scaleY(0.42);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes qy-beam-slide {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+  }
+  100% {
+    transform: translate3d(230%, 0, 0);
+  }
+}
+
+@keyframes qy-glass-sheen {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes qy-text-breathe {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Accessibility: Respect Reduced Motion Preferences
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-qy-boot="loading"] main > *,
+  html[data-qy-boot="revealing"] main > *,
+  .qy-reveal-pending,
+  .qy-reveal-visible,
+  img.qy-img-pending,
+  img.qy-img-loaded,
+  .qy-swap-in {
+    animation: none !important;
+    transition: opacity 150ms ease !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .qy-orbit-ring-outer::before,
+  .qy-orbit-ring-inner,
+  .qy-orbit-halo,
+  .qy-emblem-card svg,
+  .qy-wave-bars span,
+  .qy-loader-beam,
+  .skeleton,
+  .v2-jcard--skeleton,
+  .content-page[aria-busy="true"][aria-label="页面加载中"]::before,
+  .content-page[aria-busy="true"][aria-label="页面加载中"]::after,
+  html[data-qy-boot="loading"] main::after {
+    animation: none !important;
+  }
+}
